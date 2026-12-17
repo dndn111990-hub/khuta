@@ -1,0 +1,3694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+  <meta name="theme-color" content="#23143D" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="خُطى" />
+  <link id="khutaManifestLink" rel="manifest" />
+  <title>خُطى | Khuta - الملاحة الذكية في المسجد الحرام</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              950: '#160B28',
+              900: '#23143D',
+              800: '#36205D',
+              700: '#4C2E82',
+              600: '#6440A6',
+              200: '#DDD1F5',
+              100: '#F2ECFC',
+              50:  '#FAF8FF',
+            },
+            gold: {
+              600: '#B58E22',
+              500: '#D4AF37',
+              400: '#E6C65B',
+              300: '#F3D372',
+              100: '#FCF5DC',
+            }
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Plus Jakarta Sans', 'sans-serif'],
+            urdu: ['Noto Nastaliq Urdu', 'Cairo', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      min-height: 100dvh;
+    }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: #160B28;
+      color: #FAF8FF;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    body.lang-en {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    body.lang-ur {
+      font-family: 'Noto Nastaliq Urdu', 'Cairo', serif;
+      line-height: 1.9;
+    }
+
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(167, 139, 250, 0.1) 1px, #23143D 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    .glass-royal {
+      background: rgba(35, 20, 61, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.35);
+    }
+
+    body.elderly-mode .elderly-hide {
+      display: none !important;
+    }
+
+    body.elderly-mode .elderly-text-lg {
+      font-size: 1.35rem !important;
+      line-height: 1.5 !important;
+    }
+
+    body.elderly-mode .elderly-text-xl {
+      font-size: 1.75rem !important;
+      line-height: 1.4 !important;
+    }
+
+    body.elderly-mode .elderly-btn {
+      padding-top: 1.1rem !important;
+      padding-bottom: 1.1rem !important;
+      font-size: 1.25rem !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+
+
+    svg { max-width: 100%; max-height: 100%; }
+    header svg { width: 28px !important; height: 28px !important; }
+    #viewWelcome svg { width: 64px !important; height: 64px !important; }
+    .pointer-events-none svg { width: 240px !important; height: 240px !important; }
+    #navArrowIcon { width: 32px !important; height: 32px !important; }
+    #voiceIcon { width: 22px !important; height: 22px !important; }
+    .w-10.h-10 { width: 40px !important; height: 40px !important; }
+    .w-12.h-12 { width: 48px !important; height: 48px !important; }
+    .w-14.h-14 { width: 56px !important; height: 56px !important; }
+    .w-16.h-16 { width: 64px !important; height: 64px !important; }
+    .w-24.h-24 { width: 96px !important; height: 96px !important; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .p-3 { padding: 12px; }
+    .p-4 { padding: 16px; }
+    .p-5 { padding: 20px; }
+    .p-6 { padding: 24px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-2xl { border-radius: 16px; }
+    .rounded-3xl { border-radius: 24px; }
+
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:flex { display: flex; }
+      .sm\:hidden { display: none; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:p-5 { padding: 20px; }
+      .sm\:p-6 { padding: 24px; }
+      .sm\:px-6 { padding-left: 24px; padding-right: 24px; }
+    }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .min-h-screen { min-height: 100vh; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .text-center { text-align: center; }
+    .text-start { text-align: start; }
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .top-0 { top: 0; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .shrink-0 { flex-shrink: 0; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-5 > * + * { margin-top: 20px; }
+    .space-y-6 > * + * { margin-top: 24px; }
+    button { cursor: pointer; }
+
+
+    .khuta-notif-banner {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 95;
+      max-width: 92vw;
+      width: 440px;
+      background: #23143D;
+      color: #FAF8FF;
+      border: 2px solid #D4AF37;
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .khuta-notif-banner.show { display: block; }
+
+    #haramCanvas {
+      touch-action: none;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP GLOBAL BAR -->
+  <header class="sticky top-0 z-50 glass-royal px-3 py-2.5 sm:px-6 flex items-center justify-between gap-2 shadow-lg">
+    <div class="flex items-center gap-2.5 cursor-pointer" onclick="app.goHome()">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-royal-700 to-royal-950 border border-gold-500/60 flex items-center justify-center shadow-md relative overflow-hidden">
+        <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none">
+          <rect x="2" y="2" width="36" height="36" rx="9" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="23" y="7" width="8" height="8" rx="1.5" fill="#160B28" stroke="#F3D372" stroke-width="1.4"/>
+          <line x1="23" y1="10" x2="31" y2="10" stroke="#D4AF37" stroke-width="1.2"/>
+          <path d="M10 33C10 25 22 26 22 19C22 16 25 15 26 15" stroke="#F3D372" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="11" cy="14" r="2.2" fill="#A78BFA"/>
+          <circle cx="14" cy="11" r="1.8" fill="#C4B5FD"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-xl font-black tracking-tight text-gold-300 leading-none">خُطى</span>
+          <span class="text-[11px] font-bold tracking-widest text-royal-200 uppercase">KHUTA</span>
+        </div>
+        <div class="flex items-center gap-1.5 mt-0.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span data-i18n="liveSync" class="text-[11px] text-emerald-300 font-semibold">متصل لحظياً</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <div id="demoSwitcher" class="hidden md:flex items-center bg-royal-950/90 p-1 rounded-xl border border-royal-700/70">
+        <button id="tabPilgrim" onclick="app.switchView('pilgrim')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-gold-500 text-royal-950">
+          <span data-i18n="rolePilgrimShort">واجهة المعتمر</span>
+        </button>
+        <button id="tabSecurity" onclick="app.switchView('security')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-royal-200 hover:text-white">
+          <span data-i18n="roleSecurityShort">لوحة الأمن</span>
+        </button>
+        <button id="tabMedic" onclick="app.switchView('medic')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-royal-200 hover:text-white">
+          <span>واجهة المسعف</span>
+        </button>
+      </div>
+
+      <div class="flex items-center bg-royal-950/90 p-1 rounded-xl border border-gold-500/30">
+        <button onclick="app.setLang('ar')" id="lang-ar" class="px-2 py-1 rounded-lg text-xs font-bold bg-royal-700 text-gold-300">عربي</button>
+        <button onclick="app.setLang('en')" id="lang-en" class="px-2 py-1 rounded-lg text-xs font-bold text-royal-200 hover:text-white">EN</button>
+        <button onclick="app.setLang('ur')" id="lang-ur" class="px-2 py-1 rounded-lg text-xs font-bold text-royal-200 hover:text-white">اردو</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="khutaNotifBanner" class="khuta-notif-banner" role="status" aria-live="polite">
+    <div class="flex items-start justify-between gap-2">
+      <div id="khutaNotifText">إشعار من خُطى</div>
+      <button type="button" onclick="app.hideBanner()" class="px-2 py-0.5 rounded-lg bg-royal-800 text-gold-300 text-xs font-black">إغلاق</button>
+    </div>
+  </div>
+
+  <div id="mobileDemoBar" class="hidden md:hidden bg-royal-950 border-b border-royal-800 px-3 py-1.5 flex items-center justify-between">
+    <span class="text-[11px] text-royal-200" data-i18n="demoSwitchHint">التبديل السريع للتجربة:</span>
+    <div class="flex gap-1.5">
+      <button id="mobTabPilgrim" onclick="app.switchView('pilgrim')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-gold-500 text-royal-950" data-i18n="rolePilgrimShort">المعتمر</button>
+      <button id="mobTabSecurity" onclick="app.switchView('security')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-royal-800 text-royal-200" data-i18n="roleSecurityShort">رجل الأمن</button>
+      <button id="mobTabMedic" onclick="app.switchView('medic')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-royal-800 text-royal-200">المسعف</button>
+    </div>
+  </div>
+
+  <!-- VIEW 1: WELCOME & ROLE SELECTION SCREEN -->
+  <main id="viewWelcome" class="flex-1 islamic-pattern flex flex-col items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+    <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center opacity-[0.06]">
+      <svg class="w-80 h-80 sm:w-[28rem] sm:h-[28rem]" viewBox="0 0 120 120" fill="none">
+        <rect x="10" y="10" width="100" height="100" rx="24" stroke="#F3D372" stroke-width="3"/>
+        <rect x="68" y="20" width="24" height="24" rx="4" stroke="#F3D372" stroke-width="3"/>
+        <path d="M26 94C26 70 62 72 62 52C62 43 70 40 76 40" stroke="#F3D372" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="max-w-2xl w-full text-center space-y-6 relative z-10">
+      <div class="inline-flex flex-col items-center">
+        <div class="w-24 h-24 rounded-3xl bg-gradient-to-b from-royal-700 via-royal-800 to-royal-950 border-2 border-gold-500 gold-glow flex items-center justify-center mb-4 relative">
+          <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none">
+            <rect x="4" y="4" width="56" height="56" rx="14" stroke="#D4AF37" stroke-width="2"/>
+            <rect x="37" y="11" width="14" height="14" rx="2" fill="#160B28" stroke="#F3D372" stroke-width="2"/>
+            <line x1="37" y1="16" x2="51" y2="16" stroke="#D4AF37" stroke-width="2"/>
+            <path d="M15 52C15 39 34 40 34 30C34 25 38 23 41 23" stroke="#F3D372" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M16 28L24 16" stroke="#A78BFA" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="24" cy="16" r="3" fill="#C4B5FD"/>
+            <circle cx="20" cy="20" r="2.8" fill="#A78BFA"/>
+            <circle cx="26" cy="21" r="2.5" fill="#DDD1F5"/>
+          </svg>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-black text-gold-300 tracking-tight">خُطى</h1>
+        <p class="text-royal-200 text-base sm:text-lg font-medium mt-2 max-w-md" data-i18n="welcomeSubtitle">
+          رفيقك الذكي للملاحة الهادئة والآمنة داخل المسجد الحرام خطوة بخطوة
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+        <button onclick="app.enterPilgrim()" class="group glass-royal hover:border-gold-400 rounded-3xl p-5 text-start transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold-500/20 border border-gold-400/50 text-gold-300 flex items-center justify-center mb-3 text-xl">🧭</div>
+            <h2 class="text-lg font-extrabold text-white group-hover:text-gold-300 transition-colors" data-i18n="pilgrimCardTitle">معتمر / زائر</h2>
+            <p class="text-xs text-royal-200 mt-1.5 leading-relaxed" data-i18n="pilgrimCardDesc">
+              خريطة تفاعلية ثلاثية الأبعاد، توجيه صوتي، وضع كبار السن، ومسارات بديلة فورية.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between text-gold-400 font-bold text-xs">
+            <span data-i18n="startNow">ابدأ الملاحة الآن</span>
+            <span>←</span>
+          </div>
+        </button>
+
+        <button onclick="app.openSecurityModal()" class="group glass-royal hover:border-gold-400 rounded-3xl p-5 text-start transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-royal-700/70 border border-royal-400/40 text-royal-100 flex items-center justify-center mb-3 text-xl">🛡️</div>
+            <h2 class="text-lg font-extrabold text-white group-hover:text-gold-300 transition-colors" data-i18n="securityCardTitle">رجل أمن / منظم حشود</h2>
+            <p class="text-xs text-royal-200 mt-1.5 leading-relaxed" data-i18n="securityCardDesc">
+              التحكم اللحظي بفتح وإغلاق المسارات لتخفيف التكدس وتوجيه الحشود لطرق بديلة.
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between text-royal-200 group-hover:text-gold-300 font-bold text-xs">
+            <span data-i18n="securityLogin">دخول لوحة التحكم</span>
+            <span>←</span>
+          </div>
+        </button>
+
+        <button onclick="app.switchView('medic')" class="group glass-royal hover:border-emerald-400 rounded-3xl p-5 text-start transition-all duration-300 hover:-translate-y-1 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 flex items-center justify-center mb-3 text-xl">✚</div>
+            <h2 class="text-lg font-extrabold text-white group-hover:text-emerald-300 transition-colors">المسعف / الفريق الطبي</h2>
+            <p class="text-xs text-royal-200 mt-1.5 leading-relaxed">استقبال البلاغات وتحديد المواقع والانتقال المباشر نحو موقع الحالة على الخريطة.</p>
+          </div>
+          <div class="mt-4 flex items-center justify-between text-emerald-300 font-bold text-xs">
+            <span>فتح لوحة المسعفين</span>
+            <span>←</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2 text-xs text-royal-200">
+        <span class="px-3 py-1.5 rounded-full bg-royal-900/80 border border-royal-700/60" data-i18n="badge3Langs">🌐 3 لغات (عربي • EN • اردو)</span>
+        <span class="px-3 py-1.5 rounded-full bg-royal-900/80 border border-royal-700/60" data-i18n="badgeElderly">👓 وضع مخصص لكبار السن</span>
+        <span class="px-3 py-1.5 rounded-full bg-royal-900/80 border border-royal-700/60" data-i18n="badgeLiveRoute">⚡ تحديث فوري للمسارات</span>
+        
+      </div>
+    </div>
+  </main>
+
+  <!-- SECURITY ACCESS MODAL -->
+  <div id="securityModal" class="hidden fixed inset-0 z-50 bg-royal-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-royal max-w-sm w-full rounded-3xl p-6 space-y-5 shadow-2xl border border-gold-500/40">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold text-gold-300" data-i18n="securityModalTitle">دخول منظمي الحشود والأمن</h3>
+        <button onclick="app.closeSecurityModal()" class="w-8 h-8 rounded-full bg-royal-800 text-royal-200 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <p class="text-sm text-royal-200" data-i18n="securityModalDesc">أدخل الرمز الميداني (الرمز التجريبي: 1234) للتحكم في مسارات الحرم.</p>
+
+      <div>
+        <input id="securityCodeInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••"
+               class="w-full text-center text-2xl tracking-[0.5em] font-bold bg-royal-950 border border-royal-600 focus:border-gold-400 rounded-2xl py-3 text-white outline-none" />
+        <p id="securityCodeError" class="hidden text-xs text-rose-400 font-bold mt-2 text-center" data-i18n="invalidCode">الرمز غير صحيح، جرب 1234</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <button onclick="app.verifySecurityCode()" class="w-full py-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-extrabold text-base shadow-lg transition-all" data-i18n="confirmAccess">
+          تأكيد الدخول
+        </button>
+        <button onclick="app.quickSecurityDemo()" class="w-full py-2.5 rounded-2xl bg-royal-800/80 hover:bg-royal-700 text-gold-300 font-bold text-xs border border-gold-500/30 transition-all" data-i18n="quickDemoBtn">
+          ⚡ دخول تجريبي سريع (بدون رمز)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: PILGRIM 3D INTERACTIVE NAVIGATION VIEW -->
+  <section id="viewPilgrim" class="hidden flex-1 relative flex flex-col overflow-hidden bg-royal-950">
+    <div class="z-20 p-3 sm:p-4 max-w-3xl w-full mx-auto space-y-2">
+      <div id="rerouteAlert" class="hidden rounded-2xl bg-amber-500 text-royal-950 px-4 py-3 shadow-xl border-2 border-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">⚠️</span>
+          <div>
+            <p class="font-black text-sm sm:text-base elderly-text-lg" id="rerouteTitle" data-i18n="rerouteAlertTitle">تنبيه: المسار مغلق مؤقتاً لكثافة الحشود</p>
+            <p class="text-xs sm:text-sm font-bold opacity-90" id="rerouteSub" data-i18n="rerouteAlertSub">تم تحويلك تلقائياً إلى مسار بديل آمن ومفتوح</p>
+          </div>
+        </div>
+        <button onclick="document.getElementById('rerouteAlert').classList.add('hidden')" class="px-2.5 py-1 rounded-xl bg-royal-950/15 font-extrabold text-xs">✕</button>
+      </div>
+
+      <div class="glass-royal rounded-3xl p-3.5 sm:p-4 shadow-2xl border border-gold-500/40 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div id="navArrowBox" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-royal-950 flex items-center justify-center shadow-lg shrink-0">
+            <svg id="navArrowIcon" class="w-9 h-9 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6"/>
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span id="navDistance" class="text-2xl sm:text-3xl font-black text-gold-300 elderly-text-xl">140 م</span>
+              <span id="navDestBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-royal-700 text-royal-100">صحن الطواف</span>
+            </div>
+            <p id="navInstruction" class="text-sm sm:text-base font-bold text-white mt-0.5 elderly-text-lg truncate sm:whitespace-normal">
+              اتجه إلى الأمام نحو صحن الطواف
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="voiceBtn" onclick="app.speakInstruction()" title="التوجيه الصوتي"
+                  class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-royal-800 hover:bg-royal-700 border border-gold-500/40 text-gold-300 flex flex-col items-center justify-center transition-all active:scale-95">
+            <svg id="voiceIcon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <span class="text-[10px] font-bold mt-0.5" data-i18n="voiceLabel">صوت</span>
+          </button>
+          <button id="walkSimBtn" onclick="app.toggleWalkSimulation()"
+                  class="px-3 py-2.5 sm:px-3.5 sm:py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center gap-1.5 transition-all shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            <span id="walkSimText" data-i18n="simulateWalk">محاكاة المشي</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="canvasContainer" class="flex-1 relative w-full h-full min-h-[340px] cursor-grab active:cursor-grabbing">
+      <canvas id="haramCanvas" class="w-full h-full block"></canvas>
+
+      <div class="absolute top-3 left-3 sm:left-5 flex flex-col gap-2 z-10 elderly-hide">
+        <button onclick="app.zoomMap(0.15)" class="w-10 h-10 rounded-xl glass-royal text-gold-300 font-black text-lg hover:bg-royal-800 flex items-center justify-center shadow-lg">+</button>
+        <button onclick="app.zoomMap(-0.15)" class="w-10 h-10 rounded-xl glass-royal text-gold-300 font-black text-lg hover:bg-royal-800 flex items-center justify-center shadow-lg">−</button>
+        <button onclick="app.resetCamera()" title="إعادة ضبط الزاوية" class="w-10 h-10 rounded-xl glass-royal text-royal-100 hover:text-gold-300 flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="absolute top-3 right-3 sm:right-5 flex flex-col gap-2 z-10">
+
+        <button type="button" onclick="app.toggleAttachedMapPreview()" class="px-3.5 py-2 rounded-xl bg-royal-800 hover:bg-royal-700 border border-gold-400/50 text-gold-200 font-bold text-xs sm:text-sm shadow-lg flex items-center gap-1.5 transition-all">
+          <span>🖼️</span>
+          <span>الخريطة المرفقة</span>
+        </button>
+        <div id="attachedMapCard" class="hidden w-64 rounded-2xl glass-royal p-2 border border-gold-400/60 shadow-2xl space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-bold text-gold-300 px-1">
+            <span>خريطة 3D ملونة مرفقة</span>
+            <button type="button" onclick="app.toggleAttachedMapPreview()" class="text-royal-200 hover:text-white">✕</button>
+          </div>
+          <img id="embeddedHaramMapImg" alt="خريطة ثلاثية الأبعاد ملونة للحرم" class="w-full h-36 object-cover rounded-xl border border-gold-500/40" />
+        </div>
+      </div>
+
+      <div id="aiAdvisorDrawer" class="hidden absolute bottom-12 right-3 left-3 sm:left-auto sm:w-[25rem] z-20 glass-royal rounded-3xl p-4 sm:p-5 border border-gold-400/60 shadow-2xl space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-gold-500/20 border border-gold-400/50 text-gold-300 flex items-center justify-center text-base">✨</span>
+            <div>
+              <h4 class="text-sm sm:text-base font-black text-gold-300 elderly-text-lg" data-i18n="aiAdvisorTitle">مساعد المسار الذكي (Gemini)</h4>
+              <p class="text-[11px] text-royal-200" id="aiRoleSubtitle">اختر وضع المساعد لهذا اليوم أو التحدث عبر السبيكر</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="app.speakWithAI()" title="تحدث مع المساعد الذكي (سبيكر)" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center gap-1">
+              <span>🎤</span><span>تحدث</span>
+            </button>
+            <button onclick="app.toggleAIDrawer()" class="w-8 h-8 rounded-full bg-royal-800 hover:bg-royal-700 text-royal-200 hover:text-white flex items-center justify-center text-xs font-bold">✕</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+          <button type="button" id="aiChoiceGuide" onclick="app.chooseAIPersona('guide')" class="px-2.5 py-2 rounded-xl bg-gold-500 text-royal-950 font-black text-center">🌟 مرشدي الذكي لهذا اليوم</button>
+          <button type="button" id="aiChoiceSupervisor" onclick="app.chooseAIPersona('full')" class="px-2.5 py-2 rounded-xl bg-royal-800 hover:bg-royal-700 text-royal-100 font-bold text-center">🛡️ تحكم كامل وإشراف</button>
+          <button type="button" id="aiChoiceMapOnly" onclick="app.chooseAIPersona('guided')" class="px-2.5 py-2 rounded-xl bg-royal-800 hover:bg-royal-700 text-royal-100 font-bold text-center">🧭 تحديد الخريطة فقط</button>
+          <button type="button" id="aiChoiceSilent" onclick="app.chooseAIPersona('none')" class="px-2.5 py-2 rounded-xl bg-royal-950 hover:bg-royal-900 text-royal-300 font-bold text-center border border-royal-700">🔇 بدون ظهور / صامت</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 rounded-2xl bg-royal-950/75 border border-royal-700/70 px-3 py-2">
+          <span class="text-[11px] font-bold text-royal-100">توجيه مستمر على الشاشة (بدون كتابة)</span>
+          <button type="button" id="passiveGuideBtn" onclick="app.togglePassiveScreenGuide()" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-black">مفعل</button>
+        </div>
+
+        <div id="aiRecommendationCard" class="rounded-2xl bg-royal-950/85 border border-royal-700/80 p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span id="aiRouteTag" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40" data-i18n="aiCalmestTag">الأهدأ والأسهل</span>
+            <span id="aiSuggestedName" class="text-xs font-extrabold text-gold-300"></span>
+          </div>
+          <p id="aiRecommendationText" class="text-xs sm:text-sm text-royal-100 leading-relaxed elderly-text-lg"></p>
+        </div>
+
+        <div id="aiChatBox" class="rounded-2xl bg-royal-950/80 border border-royal-700 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="geminiQuestion" class="block text-xs font-bold text-gold-300">تحدث مع المساعد الذكي وربط Gemini</label>
+            <span id="geminiConnStatus" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-royal-800 text-gold-300">محرك فوري + ربط API</span>
+          </div>
+          <div class="flex gap-1.5">
+            <input id="geminiApiKeyInput" type="password" maxlength="160" placeholder="مفتاح Gemini API (اختياري للربط المباشر)" class="min-w-0 flex-1 rounded-lg bg-royal-900/90 border border-royal-700 px-2.5 py-1.5 text-[11px] text-white outline-none focus:border-gold-400" />
+            <button type="button" onclick="app.saveGeminiConnection()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black shrink-0">ربط</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="geminiQuestion" type="text" maxlength="300" onkeydown="if(event.key==='Enter'){event.preventDefault();app.askGemini();}" placeholder="مثال: أبغى أروح البوابة الشرقية، طفايات الحريق، أو أكلم المسعف" class="min-w-0 flex-1 rounded-xl bg-royal-900 border border-royal-700 px-3 py-2 text-xs text-white outline-none focus:border-gold-400" />
+            <button type="button" onclick="app.askGemini()" class="px-3 rounded-xl bg-gold-500 text-royal-950 text-xs font-black">إرسال</button>
+          </div>
+          <p id="geminiReply" class="text-xs text-royal-100 leading-relaxed" aria-live="polite">قل لي ماذا تريد وسأنفذه فوراً (توجيه لوجهة، أو فتح طلب المسعف وتحديد موقعك).</p>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="app.applyAISuggestedRoute()" class="elderly-btn flex-1 py-2.5 px-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-extrabold text-xs sm:text-sm transition-all" data-i18n="aiApplyRouteBtn">
+            اعتماد المسار المقترح
+          </button>
+          <button type="button" onclick="app.speakAIAdvice()" class="elderly-btn py-2.5 px-3.5 rounded-2xl bg-royal-800 hover:bg-royal-700 border border-gold-500/40 text-gold-300 font-bold text-xs sm:text-sm transition-all" data-i18n="voiceLabel">
+            صوت
+          </button>
+        </div>
+      </div>
+
+      <div class="elderly-hide absolute bottom-2 left-3 right-3 sm:right-auto sm:left-5 glass-royal px-3 py-1.5 rounded-xl flex flex-wrap items-center gap-3 text-[11px] text-royal-200 pointer-events-none">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-gold-400 inline-block"></span> <span data-i18n="legendYourPath">مسارك</span></span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> <span>مساحة سالكة</span></span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> <span data-i18n="legendClosed">مسار مغلق</span></span>
+        <span class="flex items-center gap-1"><span>🚑</span> <span>إسعاف</span></span>
+        <span class="flex items-center gap-1"><span>♿</span> <span>مداخل مهيأة</span></span>
+        <span class="flex items-center gap-1"><span>ℹ️</span> <span>إرشاد</span></span>
+        <span class="flex items-center gap-1"><span>💧</span> <span>دورات المياه</span></span>
+      </div>
+    </div>
+
+    <div class="z-20 glass-royal rounded-t-3xl border-t border-gold-500/40 p-3.5 sm:p-5 shadow-[0_-10px_30px_rgba(0,0,0,0.5)] max-w-3xl w-full mx-auto space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button id="elderlyToggleBtn" onclick="app.toggleElderlyMode()" class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-royal-800 hover:bg-royal-700 border border-royal-600 text-royal-100 font-bold text-xs sm:text-sm transition-all">
+          <span>👓</span>
+          <span data-i18n="elderlyMode">وضع كبار السن</span>
+          <span id="elderlyStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] bg-royal-950 text-royal-300">OFF</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="app.openMedicalRequest()" class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm transition-all shadow-lg">
+            <span>✚</span><span>طلب مساعدة طبية</span>
+          </button>
+          <button onclick="app.saveMeetingPoint()" class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-gold-500/20 hover:bg-gold-500/30 border border-gold-400/50 text-gold-300 font-bold text-xs sm:text-sm transition-all">
+            <span>📍</span><span data-i18n="saveMeetingBtn">احفظ نقطة التجمع</span>
+          </button>
+
+        </div>
+      </div>
+
+      <div id="elderlyCreativeBar" class="hidden rounded-2xl bg-amber-500/15 border-2 border-gold-400/70 p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs sm:text-sm font-black text-gold-300">✨ رفيق كبار السن الذكي — إرشاد مريح وواضح</span>
+          <span id="elderlyCompanionNote" class="text-[11px] font-bold text-emerald-300">مسار سلس بأقل انعطاف</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" onclick="app.announceWhereAmI()" class="elderly-btn py-2 px-2.5 rounded-xl bg-royal-800 hover:bg-royal-700 border border-gold-400/50 text-gold-300 font-extrabold text-xs">📍 أين أنا الآن؟</button>
+          <button type="button" onclick="app.guideToCalmRest()" class="elderly-btn py-2 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs">🪑 أقرب مكان للراحة</button>
+          <button type="button" onclick="app.selectCalmLowTurnRoute()" class="elderly-btn py-2 px-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-extrabold text-xs">🚶 مسار مريح ومباشر</button>
+          <button type="button" onclick="app.openMedicalRequest()" class="elderly-btn py-2 px-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold text-xs">🤝 طلب مرافقة/مسعف</button>
+          <button type="button" onclick="app.openAIForRole('elderly')" class="elderly-btn col-span-2 sm:col-span-4 py-2 px-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-400 text-royal-950 font-black text-xs">المساعد الذكي</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-royal-200 uppercase tracking-wider" data-i18n="chooseDestination">اختر وجهتك داخل الحرم:</span>
+        <span id="routeStatusSummary" class="text-xs font-bold text-emerald-400" data-i18n="routeClear">المسار سالك ومفتوح</span>
+      </div>
+
+      <div id="destinationPills" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: SECURITY & CROWD MANAGEMENT DASHBOARD -->
+  <section id="viewSecurity" class="hidden flex-1 islamic-pattern p-4 sm:p-6 overflow-y-auto">
+    <div class="max-w-3xl mx-auto space-y-6">
+      <div class="glass-royal rounded-3xl p-5 sm:p-6 border border-gold-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs font-bold mb-2">
+            <span>🛡️</span>
+            <span data-i18n="securityBadge">غرفة العمليات الميدانية • تحديث لحظي</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-white" data-i18n="securityDashTitle">إدارة المسارات والحشود</h2>
+          <p class="text-sm text-royal-200 mt-1" data-i18n="securityDashSub">
+            إغلاق أي مسار ينعكس فوراً على خرائط المعتمرين ويوجههم إلى مسار بديل آمن.
+          </p>
+        </div>
+
+        <button onclick="app.switchView('pilgrim')" class="px-4 py-3 rounded-2xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-extrabold text-sm shadow-lg shrink-0 flex items-center justify-center gap-2">
+          <span>👁️</span>
+          <span data-i18n="previewPilgrimMap">معاينة خريطة المعتمر</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div class="glass-royal rounded-2xl p-4 text-center">
+          <div id="statOpenCount" class="text-2xl sm:text-3xl font-black text-emerald-400">5</div>
+          <div class="text-xs font-bold text-royal-200 mt-1" data-i18n="openCorridors">مسارات مفتوحة</div>
+        </div>
+        <div class="glass-royal rounded-2xl p-4 text-center">
+          <div id="statClosedCount" class="text-2xl sm:text-3xl font-black text-rose-400">0</div>
+          <div class="text-xs font-bold text-royal-200 mt-1" data-i18n="closedCorridors">مسارات مغلقة</div>
+        </div>
+        <div class="glass-royal rounded-2xl p-4 text-center">
+          <div class="text-2xl sm:text-3xl font-black text-gold-300">100%</div>
+          <div class="text-xs font-bold text-royal-200 mt-1" data-i18n="syncRate">مزامنة فورية</div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-base font-extrabold text-gold-300" data-i18n="corridorsListTitle">حالة الممرات والبوابات الرئيسية</h3>
+          <button onclick="app.resetAllCorridors()" class="text-xs font-bold text-royal-200 hover:text-gold-300 underline" data-i18n="openAllBtn">فتح جميع المسارات</button>
+        </div>
+
+        <div id="corridorsContainer" class="space-y-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: MEDICAL RESPONDER DASHBOARD -->
+  <section id="viewMedic" class="hidden flex-1 islamic-pattern p-4 sm:p-6 overflow-y-auto">
+    <div class="max-w-3xl mx-auto space-y-5">
+      <div class="glass-royal rounded-3xl p-5 border border-emerald-400/40 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold text-emerald-300 mb-1">✚ فريق الاستجابة الطبية</div>
+          <h2 class="text-2xl font-black text-white">طلبات المساعدة الطبية والتوجيه</h2>
+          <p class="text-sm text-royal-200 mt-1">استقبال المواقع المحددة وتوجيه المسعف مباشرة نحو موقع الحالة على الخريطة.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="app.openAIForRole('medic')" class="px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 text-xs font-black">✨ مساعد المسعف (Gemini)</button>
+          <button onclick="app.switchView('welcome')" class="px-3 py-2 rounded-xl bg-royal-800 text-gold-300 text-xs font-bold">الرئيسية</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="glass-royal rounded-2xl p-4 text-center">
+          <div id="medicNewCount" class="text-3xl font-black text-amber-300">0</div>
+          <div class="text-xs text-royal-200">بلاغات جديدة</div>
+        </div>
+        <div class="glass-royal rounded-2xl p-4 text-center">
+          <div id="medicActiveCount" class="text-3xl font-black text-emerald-300">0</div>
+          <div class="text-xs text-royal-200">قيد الاستجابة</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-royal rounded-3xl p-4 border border-rose-500/50 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-black text-rose-300">🚨 الحالات الطارئة (الخطيرة)</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/40">جلطة • إصابة كبيرة • طوارئ</span>
+          </div>
+          <div id="urgentMedicalRequestsList" class="space-y-2.5">
+            <div class="rounded-2xl bg-royal-950/70 p-4 text-center text-xs text-royal-200">لا توجد حالات طارئة حالياً.</div>
+          </div>
+        </div>
+
+        <div class="glass-royal rounded-3xl p-4 border border-emerald-400/40 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-black text-emerald-300">🩺 الحالات العادية (البسيطة)</h3>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">هبوط دم • جرح طفيف • شد عضلي</span>
+          </div>
+          <div id="normalMedicalRequestsList" class="space-y-2.5">
+            <div class="rounded-2xl bg-royal-950/70 p-4 text-center text-xs text-royal-200">لا توجد حالات عادية حالياً.</div>
+          </div>
+        </div>
+      </div>
+      <div id="medicalRequestsList" class="hidden"></div>
+
+      <div class="glass-royal rounded-3xl p-4 sm:p-5 border border-emerald-400/40 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-emerald-300">خريطة المسعف التفاعلية (الشمال والشرق)</h3>
+            <p class="text-xs text-royal-200" id="medicMapStatusText">اختر بلاغاً واضغط «توجيه المسعف على الخريطة» أو حرّك المسعف نحو موقع الحالة.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="app.stepMedicOnMap()" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-royal-950 text-xs font-black">تحريك خطوة نحو الحالة</button>
+            <button type="button" onclick="app.openFullMedicRouteOnMainMap()" class="px-3 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-950 text-xs font-black">فتح المسار الكامل</button>
+          </div>
+        </div>
+        <canvas id="medicInteractiveCanvas" class="w-full h-64 rounded-2xl border border-royal-700 bg-royal-950 block"></canvas>
+      </div>
+
+      <p class="text-xs text-amber-200/90 leading-relaxed">
+        تنبيه: هذه لوحة نموذجية للعرض والتجربة، وفي الحالات الطارئة الفعلية يجب التواصل مباشرة مع الجهات المختصة.
+      </p>
+    </div>
+  </section>
+
+  <!-- SMART AI QUICK OPTIONS MODAL (3 OPTIONS) -->
+  <div id="smartAIOptionsModal" class="hidden fixed inset-0 z-[65] bg-royal-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-royal max-w-md w-full rounded-3xl p-5 space-y-3 border border-gold-400/60 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-gold-300">المساعد الذكي</h3>
+        <button type="button" onclick="app.toggleSmartAIOptionsModal()" class="w-8 h-8 rounded-full bg-royal-800 text-royal-200 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs sm:text-sm">
+        <button type="button" onclick="app.selectSmartAIOption('no_ai')" class="w-full py-3 px-4 rounded-2xl bg-royal-900 hover:bg-royal-800 border border-royal-700 text-royal-100 font-bold text-start">
+          1. لا أحتاج مساعد الذكاء الاصطناعي
+        </button>
+        <button type="button" onclick="app.selectSmartAIOption('full_ai')" class="w-full py-3 px-4 rounded-2xl bg-gold-500 hover:bg-gold-400 text-royal-950 font-black text-start">
+          2. أريد ذكاءً اصطناعياً متحكماً بالكامل وموجهاً لي
+        </button>
+        <button type="button" onclick="app.selectSmartAIOption('guide_only')" class="w-full py-3 px-4 rounded-2xl bg-royal-800 hover:bg-royal-700 border border-gold-400/40 text-gold-200 font-extrabold text-start">
+          3. يوجهني فقط
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Medical Assistance Request Modal -->
+  <div id="medicalRequestModal" class="hidden fixed inset-0 z-[60] bg-royal-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <form onsubmit="app.submitMedicalRequest(event)" class="glass-royal max-w-md w-full rounded-3xl p-5 space-y-3 border border-rose-400/50 shadow-2xl my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-rose-200">طلب مساعدة طبية</h3>
+        <button type="button" onclick="app.closeMedicalRequest()" class="w-8 h-8 rounded-full bg-royal-800 text-white">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-3 flex items-center justify-between gap-2">
+        <span id="locationConfirmedBadge" class="text-xs font-bold text-emerald-300">اضغط لتحديد موقعك فوراً</span>
+        <button type="button" onclick="app.fillMedicalLocation()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-royal-950 font-black text-xs shrink-0">
+          تحديد موقعي الآن
+        </button>
+      </div>
+
+      <label class="block text-xs font-bold text-royal-100">الاسم (اختياري)
+        <input id="medicalName" maxlength="80" class="mt-1 w-full rounded-xl bg-royal-950 border border-royal-700 px-3 py-2 text-white" />
+      </label>
+
+      <label class="block text-xs font-bold text-royal-100">رقم للتواصل (اختياري)
+        <input id="medicalContact" inputmode="tel" maxlength="30" class="mt-1 w-full rounded-xl bg-royal-950 border border-royal-700 px-3 py-2 text-white" />
+      </label>
+
+      <label class="block text-xs font-bold text-royal-100">تصنيف الحالة للمسعفين
+        <select id="medicalSeverity" class="mt-1 w-full rounded-xl bg-royal-950 border border-royal-700 px-3 py-2 text-white">
+          <option value="urgent">🚨 حالة طارئة (خطيرة: جلطة صدرية، إصابة كبيرة/حادث، إغماء شديد)</option>
+          <option value="normal">🩺 حالة عادية (بسيطة: هبوط دم بسيط، جرح طفيف، شد عضلي بسيط)</option>
+        </select>
+      </label>
+
+      <label class="block text-xs font-bold text-royal-100">نوع الحالة
+        <select id="medicalType" required class="mt-1 w-full rounded-xl bg-royal-950 border border-royal-700 px-3 py-2 text-white">
+          <option value="جلطة صدرية أو ألم حاد بالصدر">جلطة صدرية أو ألم حاد بالصدر (طارئة)</option>
+          <option value="إصابة كبيرة أو حادث">إصابة كبيرة أو حادث (طارئة)</option>
+          <option value="إغماء أو فقدان وعي">إغماء أو فقدان وعي (طارئة)</option>
+          <option value="هبوط دم أو دوخة بسيطة">هبوط دم أو دوخة بسيطة (عادية)</option>
+          <option value="جرح طفيف">جرح طفيف (عادية)</option>
+          <option value="شد عضلي بسيط">شد عضلي بسيط (عادية)</option>
+          <option value="حالة أخرى">حالة أخرى</option>
+        </select>
+      </label>
+
+      <label class="block text-xs font-bold text-royal-100">الموقع أو أقرب معلم
+        <input id="medicalLocation" required maxlength="160" placeholder="مثال: الساحة الخارجية قرب بوابة الملك فهد" class="mt-1 w-full rounded-xl bg-royal-950 border border-royal-700 px-3 py-2 text-white" />
+      </label>
+
+      <label class="block text-xs font-bold text-royal-100">تفاصيل إضافية
+        <textarea id="medicalDetails" maxlength="500" rows="2" class="mt-1 w-full rounded-xl bg-royal-950 border border-royal-700 px-3 py-2 text-white"></textarea>
+      </label>
+
+      <button type="submit" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black">إرسال طلب المساعدة</button>
+    </form>
+  </div>
+
+  <!-- Toast Notification Box -->
+  <div id="toastBox" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toastContent" class="px-5 py-3 rounded-2xl bg-royal-900 border border-gold-400 text-white font-bold text-sm shadow-2xl flex items-center gap-2"></div>
+  </div>
+
+  <script>
+    window.onerror = function (msg) {
+      const toast = document.getElementById('toastContent');
+      const box = document.getElementById('toastBox');
+      if (toast && box) {
+        toast.textContent = 'تنبيه تشغيلي: ' + String(msg);
+        box.classList.remove('opacity-0');
+        box.classList.add('opacity-100');
+      }
+    };
+
+    window.KHUTA_CONFIG = window.KHUTA_CONFIG || {
+      syncEndpoint: '',
+      geminiEndpoint: '',
+      geminiModel: 'gemini-2.5-flash',
+      geminiConnected: true,
+      geminiMustSpeak: true
+    };
+
+    const TRANSLATIONS = {
+      ar: {
+        liveSync: "متصل لحظياً",
+        rolePilgrimShort: "واجهة المعتمر",
+        roleSecurityShort: "لوحة الأمن",
+        demoSwitchHint: "التبديل السريع للتجربة:",
+        welcomeSubtitle: "رفيقك الذكي للملاحة الهادئة والآمنة داخل المسجد الحرام خطوة بخطوة",
+        pilgrimCardTitle: "معتمر / زائر",
+        pilgrimCardDesc: "خريطة تفاعلية ثلاثية الأبعاد، توجيه صوتي، وضع كبار السن، ومسارات بديلة فورية.",
+        startNow: "ابدأ الملاحة الآن",
+        securityCardTitle: "رجل أمن / منظم حشود",
+        securityCardDesc: "التحكم اللحظي بفتح وإغلاق المسارات لتخفيف التكدس وتوجيه الحشود لطرق بديلة.",
+        securityLogin: "دخول لوحة التحكم",
+        badge3Langs: "🌐 3 لغات (عربي • EN • اردو)",
+        badgeElderly: "👓 وضع مخصص لكبار السن",
+        badgeLiveRoute: "⚡ تحديث فوري للمسارات",
+        securityModalTitle: "دخول منظمي الحشود والأمن",
+        securityModalDesc: "أدخل الرمز الميداني (الرمز التجريبي: 1234) للتحكم في مسارات الحرم والساحات.",
+        invalidCode: "الرمز غير صحيح، جرّب 1234",
+        confirmAccess: "تأكيد الدخول",
+        quickDemoBtn: "⚡ دخول تجريبي سريع (بدون رمز)",
+        rerouteAlertTitle: "تنبيه: المسار مغلق مؤقتاً لكثافة الحشود",
+        rerouteAlertSub: "تم تحويلك تلقائياً إلى مسار بديل آمن ومفتوح",
+        voiceLabel: "صوت",
+        simulateWalk: "محاكاة المشي",
+        stopWalk: "إيقاف المشي",
+        aiAdvisorBtn: "المساعد الذكي",
+        aiAdvisorTitle: "مساعد المسار الذكي",
+        aiAdvisorSub: "توصية فورية لأهدأ وأوضح طريق",
+        aiCalmestTag: "الأهدأ والأسهل",
+        aiRerouteTag: "تفسير التحويل الفوري",
+        aiApplyRouteBtn: "اعتماد المسار المقترح",
+        aiAdviceBase: "ننصح بسلوك المسار الأقل كثافة لتيسير الحركة وضمان سلاسة الوصول إلى وجهتك.",
+        aiAdviceClosed: "تم إغلاق مسار «{corridor}» مؤقتاً، ولذلك تم اختيار مسار بديل مفتوح وآمن يوصلك إلى وجهتك.",
+        aiAdviceElderly: "وضع كبار السن مفعّل: تم اختيار مسار مباشر وواضح بأقل انعطافات ومسافات مريحة.",
+        legendYourPath: "مسارك الذهبي",
+        legendCourtyards: "الساحات الخارجية",
+        legendClosed: "مسار مغلق",
+        elderlyMode: "وضع كبار السن",
+        saveMeetingBtn: "احفظ نقطة التجمع",
+        chooseDestination: "اختر وجهتك داخل الحرم:",
+        routeClear: "المسار سالك ومفتوح",
+        routeRerouted: "تم التحويل إلى مسار بديل آمن",
+        securityBadge: "غرفة العمليات الميدانية • تحديث لحظي",
+        securityDashTitle: "إدارة المسارات والحشود",
+        securityDashSub: "إغلاق أي مسار ينعكس فوراً على خرائط المعتمرين ويوجههم إلى مسار بديل آمن.",
+        previewPilgrimMap: "معاينة خريطة المعتمر",
+        openCorridors: "مسارات مفتوحة",
+        closedCorridors: "مسارات مغلقة",
+        syncRate: "مزامنة فورية",
+        corridorsListTitle: "حالة الممرات والبوابات الرئيسية",
+        openAllBtn: "فتح جميع المسارات",
+        statusOpen: "مفتوح",
+        statusClosed: "مغلق",
+        densityLow: "كثافة منخفضة",
+        densityMed: "كثافة متوسطة",
+        densityHigh: "كثافة عالية",
+        meetingSavedToast: "📍 تم حفظ موقعك الحالي كنقطة تجمع.",
+        arrivedInstruction: "لَقَدْ وَصَلْتَ إِلَى",
+        walkStraightTo: "اتَّجِهْ إِلَى الْأَمَامِ نَحْوَ",
+        turnRightTo: "اتَّجِهْ نَحْوَ الْيَمِينِ إِلَى",
+        turnLeftTo: "اتَّجِهْ نَحْوَ الْيَسَارِ إِلَى",
+        meterUnit: "م",
+        destMataf: "صحن الطواف",
+        destMatafNorth: "صحن شمالاً",
+        destMatafSouth: "صحن جنوباً",
+        destMatafWest: "صحن غرباً",
+        destMatafEast: "صحن شرقاً",
+        destMasa: "المسعى (الصفا)",
+        destFahd: "باب الملك فهد",
+        destAbdulaziz: "باب الملك عبدالعزيز",
+        destRestrooms: "دورات المياه",
+        destMeeting: "نقطة التجمع",
+        destWestCourtyard: "الساحة الغربية",
+        destSouthCourtyard: "الساحة الجنوبية",
+        destEastCourtyard: "الساحة الشرقية",
+        destNorthCourtyard: "الساحة الشمالية",
+        corridorNorthMataf: "ممر صحن الطواف الشمالي",
+        corridorSouthMataf: "ممر صحن الطواف الجنوبي (البديل)",
+        corridorFahdPlaza: "رواق باب الملك فهد والساحة الغربية",
+        corridorMasaLink: "ممر الساحة الشرقية والمسعى",
+        corridorNorthYard: "ممر الساحة الشمالية",
+        destBuses: "مواقف الباصات",
+        destFireExt: "طفايات الحريق والسلامة",
+        destEastGate: "البوابة الشرقية",
+        destSalamGate: "باب السلام"
+      },
+      en: {
+        liveSync: "Live Sync",
+        rolePilgrimShort: "Pilgrim View",
+        roleSecurityShort: "Security Panel",
+        demoSwitchHint: "Quick Demo Switch:",
+        welcomeSubtitle: "Your smart companion for calm, intuitive navigation across Courtyards & Al-Haram",
+        pilgrimCardTitle: "Pilgrim / Visitor",
+        pilgrimCardDesc: "Interactive 3D map for courtyards & Haram, AI route tips, Elderly Mode, and instant rerouting.",
+        startNow: "Start Navigation",
+        securityCardTitle: "Security / Crowd Control",
+        securityCardDesc: "Real-time corridor toggling to prevent crowding and safely reroute pilgrims.",
+        securityLogin: "Open Control Panel",
+        badge3Langs: "🌐 3 Languages (AR • EN • UR)",
+        badgeElderly: "👓 Dedicated Elderly Mode",
+        badgeLiveRoute: "⚡ Instant Dynamic Rerouting",
+        securityModalTitle: "Security Personnel Access",
+        securityModalDesc: "Enter field access code (Demo code: 1234) to manage Haram routes.",
+        invalidCode: "Invalid code, try 1234",
+        confirmAccess: "Confirm Access",
+        quickDemoBtn: "⚡ Quick Demo Entry (No Code)",
+        rerouteAlertTitle: "Alert: Path Temporarily Closed Due to Crowd Density",
+        rerouteAlertSub: "Automatically rerouted to a safe, open pathway",
+        voiceLabel: "Voice",
+        simulateWalk: "Simulate Walk",
+        stopWalk: "Stop Walk",
+        aiAdvisorBtn: "AI Advisor",
+        aiAdvisorTitle: "Smart AI Route Advisor",
+        aiAdvisorSub: "Instant guidance for the calmest clear path",
+        aiCalmestTag: "Calmest & Clear",
+        aiRerouteTag: "Live Reroute Note",
+        aiApplyRouteBtn: "Use Suggested Route",
+        aiAdviceBase: "We recommend the least crowded open path for smooth movement.",
+        aiAdviceClosed: "'{corridor}' is temporarily closed, so a safe open alternative route was selected.",
+        aiAdviceElderly: "Elderly Mode active: direct route with minimal turns selected.",
+        legendYourPath: "Your Golden Path",
+        legendCourtyards: "External Courtyards",
+        legendClosed: "Closed Path",
+        elderlyMode: "Elderly Mode",
+        saveMeetingBtn: "Save Meeting Point",
+        chooseDestination: "Select Destination:",
+        routeClear: "Route is clear & open",
+        routeRerouted: "Rerouted via safe alternative",
+        securityBadge: "Field Operations • Real-Time Sync",
+        securityDashTitle: "Crowd & Route Management",
+        securityDashSub: "Closing any corridor updates pilgrim maps immediately with a safe alternative.",
+        previewPilgrimMap: "Preview Pilgrim Map",
+        openCorridors: "Open Routes",
+        closedCorridors: "Closed Routes",
+        syncRate: "Live Sync",
+        corridorsListTitle: "Main Corridors & Gates",
+        openAllBtn: "Open All Routes",
+        statusOpen: "Open",
+        statusClosed: "Closed",
+        densityLow: "Low Density",
+        densityMed: "Moderate Density",
+        densityHigh: "High Density",
+        meetingSavedToast: "📍 Current location saved as Meeting Point.",
+        arrivedInstruction: "You have arrived at",
+        walkStraightTo: "Head straight toward",
+        turnRightTo: "Turn right toward",
+        turnLeftTo: "Turn left toward",
+        meterUnit: "m",
+        destMataf: "Mataf Courtyard",
+        destMatafNorth: "Mataf North",
+        destMatafSouth: "Mataf South",
+        destMatafWest: "Mataf West",
+        destMatafEast: "Mataf East",
+        destMasa: "Mas'a (Safa)",
+        destFahd: "King Fahd Gate",
+        destAbdulaziz: "King Abdulaziz Gate",
+        destRestrooms: "Restrooms & Ablution",
+        destMeeting: "Meeting Point",
+        destWestCourtyard: "Western Courtyard",
+        destSouthCourtyard: "Southern Courtyard",
+        destEastCourtyard: "Eastern Courtyard",
+        destNorthCourtyard: "Northern Courtyard",
+        corridorNorthMataf: "North Mataf Corridor",
+        corridorSouthMataf: "South Mataf Corridor (Alt)",
+        corridorFahdPlaza: "King Fahd & Western Courtyard Path",
+        corridorMasaLink: "Eastern Courtyard & Mas'a Link",
+        corridorNorthYard: "Northern Courtyard Walkway"
+      },
+      ur: {
+        liveSync: "براہِ راست منسلک",
+        rolePilgrimShort: "معتمر اسکرین",
+        roleSecurityShort: "سیکیورٹی پینل",
+        demoSwitchHint: "فوری ڈیمو تبدیلی:",
+        welcomeSubtitle: "مسجد الحرام اور صحنوں میں پرسکون اور آسان رہنمائی کے لیے ذہین ساتھی",
+        pilgrimCardTitle: "معتمر / زائر",
+        pilgrimCardDesc: "تھری ڈی نقشہ، صوتی رہنمائی، بزرگوں کا موڈ اور فوری متبادل راستے۔",
+        startNow: "رہنمائی شروع کریں",
+        securityCardTitle: "سیکیورٹی / ہجوم کنٹرول",
+        securityCardDesc: "رش کم کرنے کے لیے راستوں کو فوری کھولنے اور بند کرنے کا کنٹرول۔",
+        securityLogin: "کنٹرول پینل کھولیں",
+        badge3Langs: "🌐 3 زبانیں (عربی • EN • اردو)",
+        badgeElderly: "👓 بزرگوں کے لیے خاص موڈ",
+        badgeLiveRoute: "⚡ راستوں کی فوری تبدیلی",
+        securityModalTitle: "سیکیورٹی عملہ لاگ ان",
+        securityModalDesc: "راستوں کو کنٹرول کرنے کے لیے کوڈ درج کریں (ڈیمو کوڈ: 1234)۔",
+        invalidCode: "غلط کوڈ، 1234 آزمائیں",
+        confirmAccess: "داخلہ کی تصدیق کریں",
+        quickDemoBtn: "⚡ فوری ڈیمو داخلہ (بغیر کوڈ)",
+        rerouteAlertTitle: "انتباہ: رش کی وجہ سے یہ راستہ عارضی طور پر بند ہے",
+        rerouteAlertSub: "آپ کو خودکار طور پر محفوظ متبادل راستے پر منتقل کر دیا گیا ہے",
+        voiceLabel: "آواز",
+        simulateWalk: "چلنے کا ڈیمو",
+        stopWalk: "چلنا روکیں",
+        aiAdvisorBtn: "اے آئی گائیڈ",
+        aiAdvisorTitle: "اسمارٹ اے آئی راستہ گائیڈ",
+        aiAdvisorSub: "پرسکون اور واضح راستے کی فوری تجویز",
+        aiCalmestTag: "سب سے پرسکون راستہ",
+        aiRerouteTag: "راستہ تبدیلی کی وضاحت",
+        aiApplyRouteBtn: "تجویز کردہ راستہ اپنائیں",
+        aiAdviceBase: "ہم کم رش والے کھلے راستے کا مشورہ دیتے ہیں۔",
+        aiAdviceClosed: "«{corridor}» عارضی طور پر بند ہے، اس لیے محفوظ متبادل راستہ چنا گیا ہے۔",
+        aiAdviceElderly: "بزرگوں کا موڈ فعال ہے: کم موڑ کے ساتھ سیدھا راستہ منتخب کیا گیا ہے۔",
+        legendYourPath: "آپ کا سنہری راستہ",
+        legendCourtyards: "بیرونی صحن",
+        legendClosed: "بند راستہ",
+        elderlyMode: "بزرگوں کا موڈ",
+        saveMeetingBtn: "ملاقات کی جگہ محفوظ کریں",
+        chooseDestination: "منزل منتخب کریں:",
+        routeClear: "راستہ کھلا اور صاف ہے",
+        routeRerouted: "محفوظ متبادل راستے پر منتقل",
+        securityBadge: "فیلڈ آپریشنز • فوری ہم آہنگی",
+        securityDashTitle: "ہجوم اور راستوں کا انتظام",
+        securityDashSub: "کسی بھی راستے کو بند کرنے سے نقشے فوری طور پر اپ ڈیٹ ہو جاتے ہیں۔",
+        previewPilgrimMap: "معتمر کا نقشہ دیکھیں",
+        openCorridors: "کھلے راستے",
+        closedCorridors: "بند راستے",
+        syncRate: "فوری رابطہ",
+        corridorsListTitle: "مرکزی راستوں کی صورتحال",
+        openAllBtn: "تمام راستے کھولیں",
+        statusOpen: "کھلا ہے",
+        statusClosed: "بند ہے",
+        densityLow: "کم رش",
+        densityMed: "درمیانہ رش",
+        densityHigh: "زیادہ رش",
+        meetingSavedToast: "📍 موجودہ جگہ ملاقات کے مقام کے طور پر محفوظ ہو گئی۔",
+        arrivedInstruction: "آپ اپنی منزل پر پہنچ گئے ہیں",
+        walkStraightTo: "سیدھا آگے بڑھیں طرف",
+        turnRightTo: "دائیں مڑیں طرف",
+        turnLeftTo: "بائیں مڑیں طرف",
+        meterUnit: "میٹر",
+        destMataf: "صحنِ طواف",
+        destMatafNorth: "صحن شمال",
+        destMatafSouth: "صحن جنوب",
+        destMatafWest: "صحن مغرب",
+        destMatafEast: "صحن مشرق",
+        destMasa: "مسعیٰ (صفا)",
+        destFahd: "باب ملک فہد",
+        destAbdulaziz: "باب ملک عبدالعزیز",
+        destRestrooms: "وضو خانہ و بیت الخلا",
+        destMeeting: "ملاقات کا مقام",
+        destWestCourtyard: "مغربی صحن",
+        destSouthCourtyard: "جنوبی صحن",
+        destEastCourtyard: "مشرقی صحن",
+        destNorthCourtyard: "شمالی صحن",
+        corridorNorthMataf: "شمالی صحنِ طواف گزرگاہ",
+        corridorSouthMataf: "جنوبی صحنِ طواف گزرگاہ (متبادل)",
+        corridorFahdPlaza: "باب ملک فہد اور مغربی صحن راستہ",
+        corridorMasaLink: "مشرقی صحن اور مسعیٰ گزرگاہ",
+        corridorNorthYard: "شمالی صحن گزرگاہ"
+      }
+    };
+
+    const MAP_NODES = {
+      westCourtyard: { x: -250, y: 0,    labelKey: 'destWestCourtyard',  icon: '🌅', isDest: true },
+      fahdGate:      { x: -175, y: 0,    labelKey: 'destFahd',           icon: '🕌', isDest: true },
+      westPlaza:     { x: -105, y: 0,    labelKey: null },
+      northWest:     { x: -85,  y: -85,  labelKey: null },
+      southWest:     { x: -85,  y: 85,   labelKey: null },
+      matafNorth:    { x: 0,    y: -78,  labelKey: 'destMatafNorth',     icon: '🕋', isDest: true },
+      matafSouth:    { x: 0,    y: 78,   labelKey: 'destMatafSouth',     icon: '🕋', isDest: false },
+      matafWest:     { x: -78,  y: 0,    labelKey: 'destMatafWest',      icon: '🕋', isDest: false },
+      matafEast:     { x: 78,   y: 0,    labelKey: 'destMatafEast',      icon: '🕋', isDest: false },
+      northEast:     { x: 85,   y: -85,  labelKey: null },
+      southEast:     { x: 85,   y: 85,   labelKey: null },
+      abdulazizGate: { x: 0,    y: 165,  labelKey: 'destAbdulaziz',      icon: '🏛️', isDest: true },
+      southCourtyard:{ x: 0,    y: 245,  labelKey: 'destSouthCourtyard', icon: '🌇', isDest: true },
+      northCourtyard:{ x: 0,    y: -235, labelKey: 'destNorthCourtyard', icon: '✨', isDest: true },
+      restrooms:     { x: -155, y: 125,  labelKey: 'destRestrooms',      icon: '💧', isDest: true },
+      masaSafa:      { x: 165,  y: 45,   labelKey: 'destMasa',           icon: '🏃', isDest: true },
+      masaMarwa:     { x: 165,  y: -75,  labelKey: null },
+      eastCourtyard: { x: 250,  y: -15,  labelKey: 'destEastCourtyard',  icon: '🌤️', isDest: true },
+      buses:         { x: 270,  y: 135,  labelKey: 'destBuses',          icon: '🚌', isDest: true },
+      fireExtinguishers:{ x:-125, y: 155,  labelKey: 'destFireExt',        icon: '🧯', isDest: true },
+      eastGate:      { x: 205,  y: -15,  labelKey: 'destEastGate',       icon: '🚪', isDest: true },
+      salamGate:     { x: 115,  y: 135,  labelKey: 'destSalamGate',      icon: '🕌', isDest: true },
+      greenNorthEast:  { x: 95,   y: -145, labelKey: null },
+      greenSouthEast:  { x: 95,   y: 145,  labelKey: null },
+      greenSouthWest:  { x: -95,  y: 145,  labelKey: null },
+      greenNorthWest:  { x: -95,  y: -145, labelKey: null },
+      greenEastHigh:   { x: 145,  y: -115, labelKey: null },
+      greenEastLow:    { x: 145,  y: 95,   labelKey: null },
+      greenWestHigh:   { x: -145, y: -115, labelKey: null },
+      greenWestLow:    { x: -145, y: 95,   labelKey: null },
+    };
+
+    const MAP_EDGES = [
+      { id: 'e0',   from: 'westCourtyard', to: 'fahdGate',      corridorId: null,      cost: 75 },
+      { id: 'e1',   from: 'fahdGate',      to: 'westPlaza',     corridorId: null,      cost: 70 },
+      { id: 'e2',   from: 'westPlaza',     to: 'northWest',     corridorId: 'c_fahd',  cost: 85 },
+      { id: 'e2w1', from: 'westPlaza',     to: 'matafWest',     corridorId: 'c_fahd',  cost: 35 },
+      { id: 'e2w2', from: 'matafWest',     to: 'northWest',     corridorId: 'c_fahd',  cost: 55 },
+      { id: 'e2w3', from: 'matafWest',     to: 'southWest',     corridorId: null,      cost: 55 },
+      { id: 'e3',   from: 'westPlaza',     to: 'southWest',     corridorId: null,      cost: 85 },
+      { id: 'e4',   from: 'northWest',     to: 'matafNorth',    corridorId: 'c_north', cost: 85 },
+      { id: 'e5',   from: 'matafNorth',    to: 'northEast',     corridorId: 'c_north', cost: 85 },
+      { id: 'e6',   from: 'southWest',     to: 'matafSouth',    corridorId: 'c_south', cost: 85 },
+      { id: 'e7',   from: 'matafSouth',    to: 'southEast',     corridorId: 'c_south', cost: 85 },
+      { id: 'e8',   from: 'matafSouth',    to: 'abdulazizGate', corridorId: null,      cost: 87 },
+      { id: 'e8b',  from: 'abdulazizGate', to: 'southCourtyard',corridorId: 'c_south', cost: 80 },
+      { id: 'e8c',  from: 'matafNorth',    to: 'northCourtyard',corridorId: 'c_nyard', cost: 155 },
+      { id: 'e8d',  from: 'northWest',     to: 'northCourtyard',corridorId: null,      cost: 175 },
+      { id: 'e8e',  from: 'northEast',     to: 'northCourtyard',corridorId: null,      cost: 175 },
+      { id: 'e9',   from: 'southWest',     to: 'restrooms',     corridorId: null,      cost: 80 },
+      { id: 'e9b',  from: 'restrooms',     to: 'westCourtyard', corridorId: null,      cost: 120 },
+      { id: 'e10',  from: 'northEast',     to: 'masaMarwa',     corridorId: null,      cost: 70 },
+      { id: 'e11',  from: 'southEast',     to: 'masaSafa',      corridorId: null,      cost: 75 },
+      { id: 'e12',  from: 'masaMarwa',     to: 'masaSafa',      corridorId: null,      cost: 90 },
+      { id: 'e12b', from: 'masaMarwa',     to: 'eastCourtyard', corridorId: 'c_masa',  cost: 90 },
+      { id: 'e12c', from: 'southEast',     to: 'eastCourtyard', corridorId: null,      cost: 125 },
+      { id: 'e13',  from: 'northEast',     to: 'southEast',     corridorId: null,      cost: 170 },
+      { id: 'e13e1',from: 'northEast',     to: 'matafEast',     corridorId: 'c_masa',  cost: 55 },
+      { id: 'e13e2',from: 'southEast',     to: 'matafEast',     corridorId: null,      cost: 55 },
+      { id: 'e14',  from: 'southEast',     to: 'buses',         corridorId: null,      cost: 115 },
+      { id: 'e15',  from: 'eastCourtyard', to: 'buses',         corridorId: null,      cost: 130 },
+      { id: 'e16',  from: 'southWest',     to: 'fireExtinguishers', corridorId: null,  cost: 75 },
+      { id: 'e17',  from: 'abdulazizGate', to: 'fireExtinguishers', corridorId: null,  cost: 95 },
+      { id: 'e18',  from: 'masaMarwa',     to: 'eastGate',          corridorId: null,  cost: 65 },
+      { id: 'e19',  from: 'masaSafa',      to: 'eastGate',          corridorId: null,  cost: 75 },
+      { id: 'e20',  from: 'eastGate',      to: 'eastCourtyard',     corridorId: null,  cost: 60 },
+      { id: 'e21',  from: 'southEast',     to: 'salamGate',         corridorId: null,  cost: 65 },
+      { id: 'e22',  from: 'salamGate',     to: 'masaSafa',          corridorId: null,  cost: 70 },
+      { id: 'e23',  from: 'salamGate',     to: 'buses',             corridorId: null,  cost: 110 },
+      { id: 'eg1', from: 'northWest',      to: 'greenNorthWest', corridorId: null, cost: 50 },
+      { id: 'eg2', from: 'greenNorthWest', to: 'northCourtyard', corridorId: null, cost: 55 },
+      { id: 'eg3', from: 'northCourtyard', to: 'greenNorthEast', corridorId: null, cost: 55 },
+      { id: 'eg4', from: 'greenNorthEast', to: 'northEast',      corridorId: null, cost: 50 },
+      { id: 'eg5', from: 'southWest',      to: 'greenSouthWest', corridorId: null, cost: 50 },
+      { id: 'eg6', from: 'greenSouthWest', to: 'abdulazizGate',  corridorId: null, cost: 55 },
+      { id: 'eg7', from: 'abdulazizGate',  to: 'greenSouthEast', corridorId: null, cost: 55 },
+      { id: 'eg8', from: 'greenSouthEast', to: 'southEast',      corridorId: null, cost: 50 },
+      { id: 'eg9',  from: 'northEast',     to: 'greenEastHigh', labelKey: null, corridorId: null, cost: 45 },
+      { id: 'eg10', from: 'greenEastHigh', to: 'masaMarwa',     corridorId: null, cost: 45 },
+      { id: 'eg11', from: 'southEast',     to: 'greenEastLow',  corridorId: null, cost: 45 },
+      { id: 'eg12', from: 'greenEastLow',  to: 'masaSafa',      corridorId: null, cost: 45 },
+      { id: 'eg13', from: 'northWest',     to: 'greenWestHigh', corridorId: null, cost: 45 },
+      { id: 'eg14', from: 'greenWestHigh', to: 'fahdGate',      corridorId: null, cost: 50 },
+      { id: 'eg15', from: 'southWest',     to: 'greenWestLow',  corridorId: null, cost: 45 },
+      { id: 'eg16', from: 'greenWestLow',  to: 'restrooms',     corridorId: null, cost: 50 },
+    ];
+
+    class KhutaApp {
+      constructor() {
+        this.lang = 'ar';
+        this.geminiMode = 'guide';
+        this.aiControlLevel = 'full';
+        this.aiNoticeShown = false;
+        this.currentView = 'welcome';
+        this.medicalRequests = [];
+        
+        this.syncEndpoint = (window.KHUTA_CONFIG && window.KHUTA_CONFIG.syncEndpoint) || '';
+        this.geminiEndpoint = (window.KHUTA_CONFIG && window.KHUTA_CONFIG.geminiEndpoint) || '';
+        this.elderlyMode = false;
+        this.aiDrawerOpen = false;
+
+        this.corridors = [
+          { id: 'c_nyard', nameKey: 'destNorthCourtyard', open: true, closedSquares: 0, totalSquares: 4, density: 'densityLow',  nodes: ['northCourtyard', 'salamGate'], center: { x: 0, y: -235 } },
+          { id: 'c_south', nameKey: 'destSouthCourtyard', open: true, closedSquares: 0, totalSquares: 4, density: 'densityLow',  nodes: ['abdulazizGate', 'southCourtyard'], center: { x: 0, y: 245 } },
+          { id: 'c_fahd',  nameKey: 'destWestCourtyard',  open: true, closedSquares: 0, totalSquares: 4, density: 'densityMed',  nodes: ['fahdGate', 'westCourtyard'], center: { x: -250, y: 0 } },
+          { id: 'c_masa',  nameKey: 'destEastCourtyard',  open: true, closedSquares: 0, totalSquares: 4, density: 'densityMed',  nodes: ['eastCourtyard', 'eastGate'], center: { x: 250, y: -15 } },
+          { id: 'c_north', nameKey: 'corridorNorthMataf', open: true, closedSquares: 0, totalSquares: 4, density: 'densityHigh', nodes: ['matafNorth'], center: { x: 0, y: -78 } }
+        ];
+
+        this.pilgrimPos = { x: 0, y: 245 };
+        this.pilgrimHeading = 0;
+        this.selectedDest = 'matafNorth';
+        this.meetingPoint = null;
+        this.activePath = [];
+        this.wasRerouted = false;
+        this.isWalking = false;
+
+        this.camRotation = -0.35;
+        this.camPitch = 0.58;
+        this.camZoom = 0.92;
+        this.camOffset = { x: 0, y: 10 };
+        this.isDragging = false;
+        this.lastPointer = { x: 0, y: 0 };
+
+        this.channel = ('BroadcastChannel' in window) ? new BroadcastChannel('khuta_live_sync') : null;
+        if (this.channel) {
+          this.channel.onmessage = (event) => {
+            if (!event.data) return;
+            if (event.data.type === 'CORRIDORS_UPDATE') {
+              this.corridors = event.data.corridors;
+              this.renderSecurityDashboard();
+              this.onCorridorsChanged(true);
+              const closedOne = this.corridors.find(c => !c.open);
+              if (closedOne) {
+                const msg = `العسكري قفل ${this.t(closedOne.nameKey)}، وتم تحديث المسار لتفادي الإغلاق.`;
+                this.showToast(msg);
+                this.speakText(msg);
+              }
+            } else if (event.data.type === 'PILGRIM_POS_SYNC' && event.data.pos) {
+              this.pilgrimPos = { x: Number(event.data.pos.x) || 0, y: Number(event.data.pos.y) || 0 };
+              if (event.data.dest) this.selectedDest = event.data.dest;
+              this.updateDirectionHUD();
+            } else if (event.data.type === 'MEDICAL_REQUESTS_UPDATE') {
+              this.medicalRequests = Array.isArray(event.data.requests) ? event.data.requests : this.medicalRequests;
+              this.renderMedicalRequests();
+            }
+          };
+        }
+
+        window.addEventListener('storage', (e) => {
+          if (e.key === 'khuta_corridors_state' && e.newValue) {
+            try { this.corridors = JSON.parse(e.newValue); this.onCorridorsChanged(true); } catch (_) {}
+          }
+          if (e.key === 'khuta_medical_requests' && e.newValue) {
+            try { this.medicalRequests = JSON.parse(e.newValue); this.renderMedicalRequests(); } catch (_) {}
+          }
+        });
+
+        this.loadSavedState();
+        this.loadMedicalRequests();
+        if (this.syncEndpoint) {
+          this.pullRemoteState();
+          this.remoteSyncTimer = setInterval(() => this.pullRemoteState(), 7000);
+        }
+        this.initCanvas();
+        this.renderDestinations();
+        this.renderSecurityDashboard();
+        this.recalculateRoute(false);
+        this.applyAIControlUI();
+        this.applyTranslations();
+      }
+
+      openAIConsentModal() {
+        document.getElementById('aiConsentModal')?.classList.remove('hidden');
+      }
+
+      closeAIConsentModal() {
+        this.aiNoticeShown = true;
+        document.getElementById('aiConsentModal')?.classList.add('hidden');
+      }
+
+      selectAIControlLevel(level) {
+        if (!['full', 'guided', 'none'].includes(level)) return;
+        this.aiControlLevel = level;
+        this.aiNoticeShown = true;
+        try { localStorage.setItem('khuta_ai_control_level', level); } catch (_) {}
+        document.getElementById('aiConsentModal')?.classList.add('hidden');
+        this.applyAIControlUI();
+        const labelMap = {
+          full: 'تم تفعيل التحكم الكامل وإشراف Gemini.',
+          guided: 'تم تفعيل التوجيه الإرشادي المختصر.',
+          none: 'تم إيقاف الذكاء الاصطناعي.'
+        };
+        this.showToast(labelMap[level]);
+      }
+
+      applyAIControlUI() {
+        const badge = document.getElementById('aiModeBadge');
+        const chatBox = document.getElementById('aiChatBox');
+        const drawerBtn = document.getElementById('aiDrawerBtn');
+        if (badge) {
+          if (this.aiControlLevel === 'full') {
+            badge.textContent = 'إشراف Gemini كامل';
+            badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          } else if (this.aiControlLevel === 'guided') {
+            badge.textContent = 'توجيه إرشادي مباشر';
+            badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/30';
+          } else {
+            badge.textContent = 'بدون ذكاء اصطناعي';
+            badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-royal-800 text-royal-300 border border-royal-700';
+          }
+        }
+        if (chatBox) {
+          chatBox.classList.toggle('hidden', this.aiControlLevel !== 'full');
+        }
+        if (drawerBtn) {
+          drawerBtn.classList.toggle('hidden', this.aiControlLevel === 'none');
+        }
+        if (this.aiControlLevel === 'none') {
+          this.aiDrawerOpen = false;
+          document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+        }
+        this.updateDirectionHUD();
+        this.refreshAIAdvisor();
+      }
+
+      updateDirectionHUD() {
+        const distEl = document.getElementById('navDistance');
+        const badgeEl = document.getElementById('navDestBadge');
+        const instEl = document.getElementById('navInstruction');
+        const arrowEl = document.getElementById('navArrowIcon');
+        if (!distEl || !badgeEl || !instEl) return;
+
+        const effectiveDestKey =
+          (['matafNorth', 'matafSouth', 'matafWest', 'matafEast'].includes(this.selectedDest) && this.activeSahnTarget)
+            ? this.activeSahnTarget
+            : this.selectedDest;
+        const destLabel =
+          effectiveDestKey === 'meetingPoint'
+            ? this.t('destMeeting')
+            : this.t((MAP_NODES[effectiveDestKey] && MAP_NODES[effectiveDestKey].labelKey) || 'destMatafNorth');
+        badgeEl.textContent = destLabel;
+
+        const targetPt =
+          this.activePath.length >= 2
+            ? this.activePath[1]
+            : this.selectedDest === 'meetingPoint' && this.meetingPoint
+            ? this.meetingPoint
+            : MAP_NODES[this.selectedDest] || MAP_NODES.matafNorth;
+
+        const dx = targetPt.x - this.pilgrimPos.x;
+        const dy = targetPt.y - this.pilgrimPos.y;
+        const distMeters = Math.max(1, Math.round(Math.hypot(dx, dy) * 0.5));
+        distEl.textContent = `${distMeters} ${this.t('meterUnit')}`;
+
+        if (this.activePath.length < 2 && distMeters <= 8) {
+          instEl.textContent = this.lang === 'ar'
+            ? (this.selectedDest === 'masaSafa' ? 'هناك المسعى، وقد وصلت إلى وجهتك.' : `${this.t('arrivedInstruction')} ${destLabel}.`)
+            : `${this.t('arrivedInstruction')} ${destLabel}`;
+          if (arrowEl) arrowEl.style.transform = 'rotate(0deg)';
+          return;
+        }
+
+        const desiredAngle = Math.atan2(dy, dx);
+        let diff = desiredAngle - this.pilgrimHeading;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+
+        if (arrowEl) {
+          const deg = Math.round(((diff + Math.PI / 2) * 180) / Math.PI);
+          arrowEl.style.transform = `rotate(${deg}deg)`;
+        }
+
+        if (this.lang === 'ar' && this.aiControlLevel === 'guided') {
+          if (this.selectedDest === 'masaSafa' && distMeters < 35) {
+            instEl.textContent = 'هناك المسعى، اتجه إلى الأمام.';
+          } else if (Math.abs(diff) < 0.35) {
+            instEl.textContent = 'اتجه إلى الأمام.';
+          } else if (diff > 0) {
+            instEl.textContent = 'اتجه نحو اليمين.';
+          } else {
+            instEl.textContent = 'اتجه نحو اليسار.';
+          }
+          return;
+        }
+
+        const cardAr = (Math.abs(dx) >= Math.abs(dy))
+          ? (dx >= 0 ? 'شرقاً' : 'غرباً')
+          : (dy <= 0 ? 'شمالاً' : 'جنوباً');
+        const cardEn = (Math.abs(dx) >= Math.abs(dy))
+          ? (dx >= 0 ? 'East' : 'West')
+          : (dy <= 0 ? 'North' : 'South');
+        const cardUr = (Math.abs(dx) >= Math.abs(dy))
+          ? (dx >= 0 ? 'مشرق کی طرف' : 'مغرب کی طرف')
+          : (dy <= 0 ? 'شمال کی طرف' : 'جنوب کی طرف');
+        const cardText = this.lang === 'en' ? cardEn : (this.lang === 'ur' ? cardUr : cardAr);
+
+        if (Math.abs(diff) < 0.35) {
+          instEl.textContent = `${this.t('walkStraightTo')} ${destLabel} (${cardText})`;
+        } else if (diff > 0) {
+          instEl.textContent = `${this.t('turnRightTo')} ${destLabel} (${cardText})`;
+        } else {
+          instEl.textContent = `${this.t('turnLeftTo')} ${destLabel} (${cardText})`;
+        }
+      }
+
+      playVoiceCueTone(isAlert = false) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = isAlert ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(isAlert ? 587.33 : 523.25, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(isAlert ? 783.99 : 659.25, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.26);
+        } catch (_) {}
+      }
+
+      speakInstruction(isAlert = false) {
+        const instText = document.getElementById('navInstruction')?.textContent || '';
+        const alertText = isAlert ? `${this.t('rerouteAlertTitle')}، ${this.t('rerouteAlertSub')}، ` : '';
+        const cleanText = `${alertText}${instText}`.replace(/\s+/g, ' ').trim();
+        if (!cleanText) return;
+        this.playVoiceCueTone(isAlert);
+        this.showToast(`🔊 التوجيه الصوتي: ${cleanText}`);
+
+        if (!('speechSynthesis' in window)) {
+          return;
+        }
+        try {
+          const synth = window.speechSynthesis;
+          if (synth.paused) synth.resume();
+          synth.cancel();
+          const langCode = this.lang === 'en' ? 'en-US' : (this.lang === 'ur' ? 'ur-PK' : 'ar-SA');
+          const utterance = new SpeechSynthesisUtterance(cleanText);
+          utterance.lang = langCode;
+          utterance.rate = 0.95;
+          utterance.volume = 1;
+          const voices = synth.getVoices ? synth.getVoices() : [];
+          const langPrefix = this.lang === 'en' ? 'en' : (this.lang === 'ur' ? 'ur' : 'ar');
+          const langVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+          const femaleVoice = langVoices.find(v => /female|woman|salma|laila|hoda|naima|amira|zira/i.test(v.name || '')) || langVoices[0];
+          if (femaleVoice) utterance.voice = femaleVoice;
+          utterance.pitch = 1.15;
+          utterance.rate = 0.9;
+          synth.speak(utterance);
+        } catch (_) {}
+      }
+
+      loadSavedState() {
+        try {
+          const savedCorridors = localStorage.getItem('khuta_corridors_state');
+          if (savedCorridors) {
+            const parsed = JSON.parse(savedCorridors);
+            if (Array.isArray(parsed) && parsed.length === this.corridors.length) {
+              this.corridors = parsed;
+            }
+          }
+          const savedAILevel = localStorage.getItem('khuta_ai_control_level');
+          if (savedAILevel && ['full', 'guided', 'none'].includes(savedAILevel)) {
+            this.aiControlLevel = savedAILevel;
+            this.aiNoticeShown = true;
+          }
+        } catch (_) {}
+      }
+
+      broadcastCorridors() {
+        try { localStorage.setItem('khuta_corridors_state', JSON.stringify(this.corridors)); } catch (_) {}
+        if (this.channel) {
+          this.channel.postMessage({ type: 'CORRIDORS_UPDATE', corridors: this.corridors });
+        }
+        if (this.syncEndpoint) this.sendToSyncServer('corridors-updated', this.corridors);
+      }
+
+      setLang(lang) {
+        this.lang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === 'en') ? 'ltr' : 'rtl';
+        document.body.classList.remove('lang-ar', 'lang-en', 'lang-ur');
+        document.body.classList.add(`lang-${lang}`);
+
+        ['ar', 'en', 'ur'].forEach(code => {
+          const btn = document.getElementById(`lang-${code}`);
+          if (btn) {
+            btn.className = (code === lang)
+              ? 'px-2 py-1 rounded-lg text-xs font-bold bg-royal-700 text-gold-300'
+              : 'px-2 py-1 rounded-lg text-xs font-bold text-royal-200 hover:text-white';
+          }
+        });
+
+        this.applyTranslations();
+        this.renderDestinations();
+        this.renderSecurityDashboard();
+        this.renderMedicalRequests();
+        this.updateDirectionHUD();
+      }
+
+      t(key) {
+        return (TRANSLATIONS[this.lang] && TRANSLATIONS[this.lang][key]) || TRANSLATIONS.ar[key] || key;
+      }
+
+      applyTranslations() {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          el.textContent = this.t(key);
+        });
+        const walkText = document.getElementById('walkSimText');
+        if (walkText) {
+          walkText.textContent = this.isWalking ? this.t('stopWalk') : this.t('simulateWalk');
+        }
+      }
+
+      goHome() {
+        this.isWalking = false;
+        this.switchView('welcome');
+      }
+
+      enterPilgrim() {
+        this.aiControlLevel = 'none';
+        this.aiDrawerOpen = false;
+        document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+        document.getElementById('smartAIOptionsModal')?.classList.add('hidden');
+        this.switchView('pilgrim');
+      }
+
+      closePrePilgrimModal() {
+        document.getElementById('prePilgrimModal')?.classList.add('hidden');
+      }
+
+      confirmEnterPilgrimWithMode(mode) {
+        try { localStorage.setItem('khuta_chosen_gemini_mode', mode); } catch (_) {}
+        this.closePrePilgrimModal();
+        this.switchView('pilgrim');
+        this.bindGeminiWithSpeakingCondition(mode);
+        if (mode === 'speaking_full') {
+          this.aiControlLevel = 'full';
+          this.geminiMode = 'guide';
+          this.aiDrawerOpen = false;
+          document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+          this.refreshAIAdvisor();
+          const welcomeMsg = 'مرحباً بك في خُطى. أنا Gemini مرتبط بالبرنامج ومتحدث معك لتوجيهك شمالاً وجنوباً وشرقاً وغرباً.';
+          const reply = document.getElementById('geminiReply');
+          if (reply) reply.textContent = welcomeMsg;
+          this.speakText(welcomeMsg);
+        } else if (mode === 'ai_only') {
+          this.aiControlLevel = 'full';
+          this.geminiMode = 'supervisor';
+          this.aiDrawerOpen = false;
+          document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+          this.refreshAIAdvisor();
+        } else if (mode === 'map_only') {
+          this.aiControlLevel = 'guided';
+          this.aiDrawerOpen = false;
+          document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+          this.updateDirectionHUD();
+        } else {
+          this.aiControlLevel = 'none';
+          this.aiDrawerOpen = false;
+          document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+        }
+        this.applyAIControlUI();
+      }
+
+      bindGeminiWithSpeakingCondition(mode = 'speaking_full') {
+        this.geminiBinding = {
+          connected: true,
+          model: (window.KHUTA_CONFIG && window.KHUTA_CONFIG.geminiModel) || 'gemini-2.5-flash',
+          mustSpeak: true,
+          mode
+        };
+        const statusEl = document.getElementById('geminiConnStatus');
+        if (statusEl) {
+          statusEl.textContent = 'مرتبط بـ Gemini • متحدث مفعّل';
+          statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        }
+      }
+
+      openAIForRole(role) {
+        this.bindGeminiWithSpeakingCondition('speaking_full');
+
+        this.aiControlLevel = 'full';
+        this.applyAIControlUI();
+        this.aiDrawerOpen = true;
+        document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+        const reply = document.getElementById('geminiReply');
+        const msg = role === 'elderly'
+          ? 'أهلاً بك يا غالي. أنا مساعد كبار السن من Gemini وأتحدث معك بوضوح لأرشدك لأقرب مكان مريح ومسار مباشر.'
+          : 'أهلاً بك يا مسعف. أنا مساعد المسعف من Gemini ومتحدث معك لتحديد مواقع الحالات وتوجيهك فوراً.';
+        if (reply) reply.textContent = msg;
+        this.speakText(msg);
+      }
+
+      toggleAttachedMapPreview() {
+        const card = document.getElementById('attachedMapCard');
+        const img = document.getElementById('embeddedHaramMapImg');
+        if (!card) return;
+        const willShow = card.classList.contains('hidden');
+        card.classList.toggle('hidden', !willShow);
+        if (willShow && img && !img.src) {
+          const svg3D = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="280" viewBox="0 0 480 280">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FCECC9"/>
+                <stop offset="50%" stop-color="#E8D3A2"/>
+                <stop offset="100%" stop-color="#C9B07A"/>
+              </linearGradient>
+            </defs>
+            <rect width="480" height="280" rx="16" fill="url(#bg)"/>
+            <ellipse cx="240" cy="145" rx="145" ry="82" fill="#FFFDF7" stroke="#B58E22" stroke-width="3"/>
+            <ellipse cx="240" cy="145" rx="105" ry="58" fill="#E6F4EA" stroke="#059669" stroke-width="2"/>
+            <polygon points="222,128 258,128 272,140 236,140" fill="#2A1B47" stroke="#D4AF37" stroke-width="1.5"/>
+            <rect x="222" y="128" width="36" height="26" fill="#160B28" stroke="#F3D372" stroke-width="2"/>
+            <line x1="222" y1="136" x2="258" y2="136" stroke="#D4AF37" stroke-width="2"/>
+            <rect x="395" y="65" width="42" height="150" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+            <text x="240" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#23143D">⬆ الشمال</text>
+            <text x="240" y="266" text-anchor="middle" font-size="14" font-weight="bold" fill="#23143D">⬇ الجنوب</text>
+            <text x="44" y="148" text-anchor="middle" font-size="13" font-weight="bold" fill="#23143D">⬅ الغرب</text>
+            <text x="436" y="148" text-anchor="middle" font-size="13" font-weight="bold" fill="#23143D">الشرق ➔</text>
+            <text x="240" y="175" text-anchor="middle" font-size="12" font-weight="bold" fill="#160B28">خريطة الحرم 3D الملونة</text>
+          </svg>`;
+          img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg3D);
+        }
+      }
+
+      chooseAIPersona(persona) {
+        if (persona === 'guide') {
+          this.aiControlLevel = 'full';
+          this.geminiMode = 'guide';
+        } else if (persona === 'full') {
+          this.aiControlLevel = 'full';
+          this.geminiMode = 'supervisor';
+        } else if (persona === 'guided') {
+          this.aiControlLevel = 'guided';
+          this.geminiMode = 'guide';
+        } else if (persona === 'none') {
+          this.aiControlLevel = 'none';
+        }
+        try { localStorage.setItem('khuta_ai_control_level', this.aiControlLevel); } catch (_) {}
+        ['aiChoiceGuide', 'aiChoiceSupervisor', 'aiChoiceMapOnly', 'aiChoiceSilent'].forEach(id => {
+          const b = document.getElementById(id);
+          if (b) b.className = 'px-2.5 py-2 rounded-xl bg-royal-800 hover:bg-royal-700 text-royal-100 font-bold text-center';
+        });
+        const activeId = persona === 'guide' ? 'aiChoiceGuide'
+          : persona === 'full' ? 'aiChoiceSupervisor'
+          : persona === 'guided' ? 'aiChoiceMapOnly' : 'aiChoiceSilent';
+        const activeBtn = document.getElementById(activeId);
+        if (activeBtn) activeBtn.className = 'px-2.5 py-2 rounded-xl bg-gold-500 text-royal-950 font-black text-center';
+
+        this.applyAIControlUI();
+        if (persona === 'none') {
+          this.aiDrawerOpen = false;
+          document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+          this.showToast('تم إخفاء المساعد الذكي؛ يمكنك فتحه في أي وقت من زر المساعد الذكي.');
+          return;
+        }
+        const reply = document.getElementById('geminiReply');
+        if (persona === 'guide') {
+          const msg = 'أنا مرشدك الذكي لهذا اليوم. أخبرني أين تريد الذهاب أو أين تقف، وسأوجهك شمالاً وجنوباً وشرقاً وغرباً وأتجنب أي مسار مغلق.';
+          if (reply) reply.textContent = msg;
+          this.speakText(msg);
+        } else if (persona === 'full') {
+          const closedList = this.corridors.filter(c => !c.open).map(c => this.t(c.nameKey));
+          const msg = closedList.length
+            ? `إشراف كامل مفعّل: المسارات المغلقة حالياً هي (${closedList.join('، ')})، وقد حولتك لأقرب طريق سالك. اضغط تحدث أو اكتب لي لكي أرسل للمسعف.`
+            : 'إشراف كامل وتحكم مفعّل: جميع المسارات السالكة متاحة، ويمكنني التحدث معك أو إرسال بلاغ للمسعف نيابة عنك.';
+          if (reply) reply.textContent = msg;
+          this.speakText(msg);
+        } else if (persona === 'guided') {
+          const inst = document.getElementById('navInstruction')?.textContent || 'اتجه إلى الأمام';
+          const msg = `تحديد الخريطة فقط: ${inst}.`;
+          if (reply) reply.textContent = msg;
+          this.speakText(msg);
+        }
+      }
+
+      speakWithAI() {
+        const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const reply = document.getElementById('geminiReply');
+        const input = document.getElementById('geminiQuestion');
+        if (!SpeechRec) {
+          const msg = 'المتصفح لا يدعم الميكروفون المباشر هنا؛ اكتب طلبك أو اضغط إرسال وسأرد عليك فوراً.';
+          if (reply) reply.textContent = msg;
+          this.speakText(msg);
+          return;
+        }
+        try {
+          const rec = new SpeechRec();
+          rec.lang = this.lang === 'en' ? 'en-US' : (this.lang === 'ur' ? 'ur-PK' : 'ar-SA');
+          rec.interimResults = false;
+          rec.maxAlternatives = 1;
+          this.showToast('🎤 أستمع إليك الآن... تكلم بوضوح');
+          rec.onresult = (ev) => {
+            const spoken = ev.results?.[0]?.[0]?.transcript || '';
+            if (input) input.value = spoken;
+            this.askGemini();
+          };
+          rec.onerror = () => {
+            this.showToast('لم ألتقط صوتاً واضحاً، يمكنك الكتابة هنا وسأساعدك فوراً.');
+          };
+          rec.start();
+        } catch (_) {
+          this.showToast('تعذر تشغيل الميكروفون، اكتب رسالتك في الخانة وسأنفذها.');
+        }
+      }
+
+      openSecurityModal() {
+        document.getElementById('securityCodeInput').value = '';
+        document.getElementById('securityCodeError').classList.add('hidden');
+        document.getElementById('securityModal').classList.remove('hidden');
+      }
+
+      closeSecurityModal() {
+        document.getElementById('securityModal').classList.add('hidden');
+      }
+
+      verifySecurityCode() {
+        const val = document.getElementById('securityCodeInput').value.trim();
+        if (val === '1234') {
+          this.closeSecurityModal();
+          this.switchView('security');
+        } else {
+          document.getElementById('securityCodeError').classList.remove('hidden');
+        }
+      }
+
+      quickSecurityDemo() {
+        this.closeSecurityModal();
+        this.switchView('security');
+      }
+
+      switchView(viewName) {
+        const allowed = ['welcome', 'pilgrim', 'security', 'medic'];
+        if (!allowed.includes(viewName)) viewName = 'welcome';
+        this.currentView = viewName;
+
+        ['Welcome', 'Pilgrim', 'Security', 'Medic'].forEach(name => {
+          const el = document.getElementById(`view${name}`);
+          if (el) el.classList.toggle('hidden', viewName !== name.toLowerCase());
+        });
+
+        const showSwitcher = viewName !== 'welcome';
+        const desktop = document.getElementById('demoSwitcher');
+        const mobile = document.getElementById('mobileDemoBar');
+        if (desktop) {
+          desktop.classList.toggle('hidden', !showSwitcher);
+          desktop.classList.toggle('md:flex', showSwitcher);
+        }
+        if (mobile) { mobile.classList.toggle('hidden', !showSwitcher); mobile.classList.toggle('flex', showSwitcher); }
+
+        ['pilgrim', 'security', 'medic'].forEach(role => {
+          const active = viewName === role;
+          const d = document.getElementById(`tab${role[0].toUpperCase()}${role.slice(1)}`);
+          const m = document.getElementById(`mobTab${role[0].toUpperCase()}${role.slice(1)}`);
+          if (d) d.className = active
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-gold-500 text-royal-950'
+            : 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-royal-200 hover:text-white';
+          if (m) m.className = active
+            ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-gold-500 text-royal-950'
+            : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-royal-800 text-royal-200';
+        });
+
+        if (viewName === 'pilgrim') {
+          this.resizeCanvas();
+          this.recalculateRoute(false);
+        } else if (viewName === 'security') {
+          this.isWalking = false;
+          this.renderSecurityDashboard();
+        } else if (viewName === 'medic') {
+          this.isWalking = false;
+          this.renderMedicalRequests();
+        }
+
+      }
+
+      toggleElderlyMode() {
+        this.elderlyMode = !this.elderlyMode;
+        document.body.classList.toggle('elderly-mode', this.elderlyMode);
+        const btn = document.getElementById('elderlyToggleBtn');
+        const badge = document.getElementById('elderlyStatusBadge');
+        const creativeBar = document.getElementById('elderlyCreativeBar');
+        if (this.elderlyMode) {
+          btn.className = 'flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gold-500 text-royal-950 font-black text-sm shadow-lg transition-all';
+          badge.className = 'px-2 py-0.5 rounded-full text-[11px] bg-royal-950 text-gold-300';
+          badge.textContent = 'ON';
+          creativeBar?.classList.remove('hidden');
+          this.camZoom = 1.15;
+          this.speakText('تم تفعيل وضع كبار السن المريح، مع أزرار واضحة للراحة وتحديد موقعك والمسار المباشر.');
+        } else {
+          btn.className = 'flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-royal-800 hover:bg-royal-700 border border-royal-600 text-royal-100 font-bold text-xs sm:text-sm transition-all';
+          badge.className = 'px-2 py-0.5 rounded-full text-[10px] bg-royal-950 text-royal-300';
+          badge.textContent = 'OFF';
+          creativeBar?.classList.add('hidden');
+          this.camZoom = 0.92;
+        }
+        this.renderDestinations();
+        this.resizeCanvas();
+      }
+
+      announceWhereAmI() {
+        const nearest = MAP_NODES[this.findNearestNode(this.pilgrimPos)];
+        const placeName = nearest && nearest.labelKey ? this.t(nearest.labelKey) : 'الساحة الغربية';
+        const inst = document.getElementById('navInstruction')?.textContent || '';
+        const msg = `أنت الآن قريب من ${placeName}. ${inst}`;
+        const note = document.getElementById('elderlyCompanionNote');
+        if (note) note.textContent = `موقعك: ${placeName}`;
+        this.showToast(`📍 ${msg}`);
+        this.speakText(msg);
+      }
+
+      guideToCalmRest() {
+        this.selectDestination('westCourtyard');
+        const msg = 'تم توجيهك إلى الساحة الغربية المظللة والمريحة للجلوس والراحة.';
+        const note = document.getElementById('elderlyCompanionNote');
+        if (note) note.textContent = 'توجيه نحو منطقة راحة مظللة';
+        this.showToast(`🪑 ${msg}`);
+        this.speakText(msg);
+      }
+
+      selectCalmLowTurnRoute() {
+        this.selectDestination('fahdGate');
+        const msg = 'تم اختيار مسار مريح ومباشر نحو باب الملك فهد بأقل انعطافات.';
+        const note = document.getElementById('elderlyCompanionNote');
+        if (note) note.textContent = 'مسار مباشر ومريح مفعل';
+        this.showToast(`🚶 ${msg}`);
+        this.speakText(msg);
+      }
+
+      async saveGeminiConnection() {
+        const keyInput = document.getElementById('geminiApiKeyInput');
+        const statusEl = document.getElementById('geminiConnStatus');
+        const replyEl = document.getElementById('geminiReply');
+        const apiKey = (keyInput?.value || '').trim();
+        try {
+          if (apiKey) localStorage.setItem('khuta_gemini_api_key', apiKey);
+          else localStorage.removeItem('khuta_gemini_api_key');
+        } catch (_) {}
+        this.geminiApiKey = apiKey;
+        if (!apiKey && !this.geminiEndpoint) {
+          if (statusEl) {
+            statusEl.textContent = 'غير مربوط خارجياً (محلي)';
+            statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+          }
+          if (replyEl) replyEl.textContent = 'لم يتم إدخال مفتاح API؛ المسار الذكي يعمل محلياً الآن. أدخل مفتاح Gemini API للربط الفعلي.';
+          return;
+        }
+        if (statusEl) {
+          statusEl.textContent = 'جارٍ التحقق من الربط…';
+          statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-royal-800 text-gold-300';
+        }
+        try {
+          const testUrl = this.geminiEndpoint || `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(testUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: 'قل: متصل' }] }] })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (statusEl) {
+            statusEl.textContent = 'مرتبط بـ Gemini API ✓';
+            statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          }
+          if (replyEl) replyEl.textContent = 'تم التحقق والربط الفعلي مع Gemini API بنجاح.';
+          this.showToast('✓ تم الربط الفعلي مع Gemini API.');
+        } catch (err) {
+          if (statusEl) {
+            statusEl.textContent = 'فشل الربط (تحقق من المفتاح/الشبكة)';
+            statusEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40';
+          }
+          if (replyEl) replyEl.textContent = `تعذر إتمام الربط الخارجي (${err.message}). التوجيه المحلي شغال بدون اتصال.`;
+        }
+      }
+
+      saveMeetingPoint() {
+        this.meetingPoint = { x: this.pilgrimPos.x, y: this.pilgrimPos.y };
+        this.showToast(this.t('meetingSavedToast'));
+        this.renderDestinations();
+      }
+
+      hideBanner() {
+        const b = document.getElementById('khutaNotifBanner');
+        if (b) b.classList.remove('show');
+      }
+
+      showToast(msg) {
+        const banner = document.getElementById('khutaNotifBanner');
+        const bannerText = document.getElementById('khutaNotifText');
+        if (banner && bannerText) {
+          bannerText.textContent = '🔔 ' + msg;
+          banner.classList.add('show');
+          clearTimeout(this.bannerTimer);
+          this.bannerTimer = setTimeout(() => banner.classList.remove('show'), 4500);
+        }
+        const box = document.getElementById('toastBox');
+        const content = document.getElementById('toastContent');
+        if (!box || !content) return;
+        content.textContent = msg;
+        box.classList.remove('opacity-0');
+        box.classList.add('opacity-100');
+        clearTimeout(this.toastTimer);
+        this.toastTimer = setTimeout(() => {
+          box.classList.remove('opacity-100');
+          box.classList.add('opacity-0');
+        }, 3200);
+      }
+
+      renderDestinations() {
+        const container = document.getElementById('destinationPills');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const destKeys = [
+          'matafNorth',
+          'masaSafa',
+          'westCourtyard',
+          'southCourtyard',
+          'eastCourtyard',
+          'northCourtyard',
+          'eastGate',
+          'salamGate',
+          'buses',
+          'fireExtinguishers',
+          'fahdGate',
+          'abdulazizGate',
+          'restrooms'
+        ];
+        if (this.meetingPoint) destKeys.unshift('meetingPoint');
+
+        destKeys.forEach(key => {
+          const isSelected = (this.selectedDest === key);
+          const label = (key === 'meetingPoint') ? this.t('destMeeting') : this.t(MAP_NODES[key].labelKey);
+          const icon = (key === 'meetingPoint') ? '📍' : MAP_NODES[key].icon;
+
+          const btn = document.createElement('button');
+          btn.onclick = () => this.selectDestination(key);
+          btn.className = isSelected
+            ? 'elderly-btn shrink-0 px-4 py-2.5 rounded-2xl bg-gold-500 text-royal-950 font-extrabold text-xs sm:text-sm shadow-md flex items-center gap-2 transition-all'
+            : 'elderly-btn shrink-0 px-4 py-2.5 rounded-2xl bg-royal-900/90 hover:bg-royal-800 border border-royal-700 text-royal-100 font-bold text-xs sm:text-sm flex items-center gap-2 transition-all';
+
+          btn.innerHTML = `<span>${icon}</span><span>${label}</span>`;
+          container.appendChild(btn);
+        });
+      }
+
+      getClosedCorridorForNode(nodeKey) {
+        return this.corridors.find(c => !c.open && Array.isArray(c.nodes) && c.nodes.includes(nodeKey)) || null;
+      }
+
+      findAlternateDestination(closedDestKey) {
+        const oppositeMap = {
+          northCourtyard: 'southCourtyard',
+          southCourtyard: 'northCourtyard',
+          eastCourtyard: 'westCourtyard',
+          westCourtyard: 'eastCourtyard',
+          matafNorth: 'matafSouth',
+          matafSouth: 'matafNorth',
+          matafEast: 'matafWest',
+          matafWest: 'matafEast',
+          fahdGate: 'eastGate',
+          eastGate: 'fahdGate',
+          abdulazizGate: 'salamGate',
+          salamGate: 'abdulazizGate'
+        };
+        const directOpposite = oppositeMap[closedDestKey];
+        if (directOpposite && MAP_NODES[directOpposite] && !this.getClosedCorridorForNode(directOpposite)) {
+          return directOpposite;
+        }
+        const allDestKeys = Object.keys(MAP_NODES).filter(k => MAP_NODES[k] && MAP_NODES[k].isDest && k !== closedDestKey);
+        const openDests = allDestKeys.filter(k => !this.getClosedCorridorForNode(k));
+        const pool = openDests.length ? openDests : allDestKeys;
+        let bestKey = pool[0] || 'masaSafa';
+        let bestScore = Infinity;
+        pool.forEach(k => {
+          const n = MAP_NODES[k];
+          const dFromPilgrim = Math.hypot(n.x - this.pilgrimPos.x, n.y - this.pilgrimPos.y);
+          if (dFromPilgrim < bestScore) {
+            bestScore = dFromPilgrim;
+            bestKey = k;
+          }
+        });
+        return bestKey;
+      }
+
+      triggerProgramClosureAlert(closedLabel, altLabel) {
+        const alertMsg = `تنبيه: ${closedLabel} مغلق حالياً، وسيتم تحويلك إلى أقرب مكان مفتوح (${altLabel}) لتسهيل حركتك.`;
+        const alertTitle = document.getElementById('rerouteTitle');
+        const alertSub = document.getElementById('rerouteSub');
+        const alertBox = document.getElementById('rerouteAlert');
+        if (alertTitle) alertTitle.textContent = `تنبيه: ${closedLabel} مغلق حالياً`;
+        if (alertSub) alertSub.textContent = `سيتم تحويلك إلى أقرب مكان مفتوح: ${altLabel}`;
+        if (alertBox) alertBox.classList.remove('hidden');
+
+        const banner = document.getElementById('khutaNotifBanner');
+        const bannerText = document.getElementById('khutaNotifText');
+        if (banner && bannerText) {
+          bannerText.textContent = alertMsg;
+          banner.classList.add('show');
+          clearTimeout(this.bannerTimer);
+          this.bannerTimer = setTimeout(() => banner.classList.remove('show'), 4500);
+        }
+
+        const box = document.getElementById('toastBox');
+        const content = document.getElementById('toastContent');
+        if (box && content) {
+          content.textContent = alertMsg;
+          box.classList.remove('opacity-0');
+          box.classList.add('opacity-100');
+          clearTimeout(this.toastTimer);
+          this.toastTimer = setTimeout(() => {
+            box.classList.remove('opacity-100');
+            box.classList.add('opacity-0');
+          }, 3200);
+        }
+
+        this.playVoiceCueTone(true);
+      }
+
+      selectDestination(destKey) {
+        // الصفا والمروة مفتوح دائماً ولا يغلق أبداً
+        if (destKey === 'masaSafa' || destKey === 'masaMarwa') {
+          this.selectedDest = 'masaSafa';
+          this.renderDestinations();
+          this.recalculateRoute(false);
+          return;
+        }
+        const closedCorr = this.getClosedCorridorForNode(destKey);
+        if (closedCorr && (!closedCorr.open || Number(closedCorr.closedSquares || 0) >= 4)) {
+          // لا يتوجه للمكان المغلق بالكامل، بل يحول مباشرة لأقرب جهة مفتوحة ويبدأ الحركة
+          const altKey = this.findAlternateDestination(destKey);
+          const altLabel = (MAP_NODES[altKey] && MAP_NODES[altKey].labelKey) ? this.t(MAP_NODES[altKey].labelKey) : 'مسار بديل';
+          this.selectedDest = altKey;
+          this.renderDestinations();
+          this.recalculateRoute(false);
+          this.isWalking = true;
+          this.triggerProgramClosureAlert(this.t(closedCorr.nameKey), altLabel);
+          return;
+        }
+
+        this.selectedDest = destKey;
+        this.renderDestinations();
+        this.recalculateRoute(false);
+        this.isWalking = true;
+      }
+
+      isCorridorOpen(corridorId) {
+        if (!corridorId) return true;
+        const c = this.corridors.find(item => item.id === corridorId);
+        return c ? c.open : true;
+      }
+
+      findNearestNode(pos) {
+        let bestId = 'westPlaza';
+        let minDist = Infinity;
+        for (const [id, node] of Object.entries(MAP_NODES)) {
+          const d = Math.hypot(node.x - pos.x, node.y - pos.y);
+          if (d < minDist) {
+            minDist = d;
+            bestId = id;
+          }
+        }
+        return bestId;
+      }
+
+      recalculateRoute(triggeredBySecurityClosure = false) {
+        const startNodeId = this.findNearestNode(this.pilgrimPos);
+        let targetNodeId = this.selectedDest;
+        let customTargetPoint = null;
+
+        if (['matafNorth', 'matafSouth', 'matafWest', 'matafEast'].includes(this.selectedDest)) {
+          // صحن شمالاً، صحن جنوباً، صحن غرباً، صحن شرقاً — شبكة متصلة تختار الأقرب للموقع الحالي عند إغلاق أي صحن
+          const fourSahnNodes = [
+            { id: 'matafNorth', nameAr: 'صحن شمالاً', corridors: ['c_north', 'c_nyard'] },
+            { id: 'matafEast',  nameAr: 'صحن شرقاً',  corridors: ['c_masa'] },
+            { id: 'matafSouth', nameAr: 'صحن جنوباً', corridors: ['c_south'] },
+            { id: 'matafWest',  nameAr: 'صحن غرباً',  corridors: ['c_fahd'] }
+          ];
+
+          const isSahnOpen = (sahn) => sahn.corridors.every(cid => this.isCorridorOpen(cid));
+
+          // اختر أقرب صحن مفتوح لموقع المعتمر الحالي (this.pilgrimPos)
+          let nearestSahn = 'matafNorth';
+          let bestDist = Infinity;
+
+          fourSahnNodes.forEach(sahn => {
+            const node = MAP_NODES[sahn.id];
+            if (!node) return;
+            const open = isSahnOpen(sahn);
+            const distFromPilgrim = Math.hypot(node.x - this.pilgrimPos.x, node.y - this.pilgrimPos.y);
+            const score = open ? distFromPilgrim : (distFromPilgrim + 100000);
+            if (score < bestDist) {
+              bestDist = score;
+              nearestSahn = sahn.id;
+            }
+          });
+
+          targetNodeId = nearestSahn;
+          this.activeSahnTarget = nearestSahn;
+        }
+
+        if (this.medicTargetPoint) {
+          targetNodeId = this.findNearestNode(this.medicTargetPoint);
+          customTargetPoint = { ...this.medicTargetPoint };
+        } else if (this.selectedDest === 'meetingPoint' && this.meetingPoint) {
+          targetNodeId = this.findNearestNode(this.meetingPoint);
+          customTargetPoint = { ...this.meetingPoint };
+        }
+
+        const distances = {};
+        const previous = {};
+        const unvisited = new Set(Object.keys(MAP_NODES));
+        unvisited.forEach(id => { distances[id] = Infinity; });
+        distances[startNodeId] = 0;
+
+        while (unvisited.size > 0) {
+          let current = null;
+          unvisited.forEach(id => {
+            if (current === null || distances[id] < distances[current]) {
+              current = id;
+            }
+          });
+          if (current === null || current === targetNodeId || distances[current] === Infinity) break;
+          unvisited.delete(current);
+
+          MAP_EDGES.forEach(edge => {
+            const isOpen = this.isCorridorOpen(edge.corridorId);
+            let neighbor = null;
+            if (edge.from === current) neighbor = edge.to;
+            else if (edge.to === current) neighbor = edge.from;
+
+            if (neighbor && unvisited.has(neighbor)) {
+              if (!isOpen) return;
+              const corrObj = edge.corridorId ? this.corridors.find(c => c.id === edge.corridorId) : null;
+              const touchesClosed = MAP_EDGES.some(other => {
+                if (this.isCorridorOpen(other.corridorId)) return false;
+                return other.from === neighbor || other.to === neighbor;
+              });
+              const densityMult = (!corrObj ? 0.8 : (corrObj.density === 'densityHigh' ? 4.5 : (corrObj.density === 'densityLow' ? 0.5 : 1.3))) + (touchesClosed ? 25 : 0);
+              const alt = distances[current] + (edge.cost * densityMult);
+              if (alt < distances[neighbor]) {
+                distances[neighbor] = alt;
+                previous[neighbor] = current;
+              }
+            }
+          });
+        }
+
+        if (distances[targetNodeId] === Infinity) {
+          // Fallback to closest reachable open node so golden route always guides around closed corridors
+          let fallbackNode = startNodeId;
+          let bestScore = Infinity;
+          Object.keys(MAP_NODES).forEach(id => {
+            if (distances[id] < Infinity) {
+              const dToTarget = Math.hypot(MAP_NODES[id].x - MAP_NODES[targetNodeId].x, MAP_NODES[id].y - MAP_NODES[targetNodeId].y);
+              const score = distances[id] + dToTarget;
+              if (score < bestScore) {
+                bestScore = score;
+                fallbackNode = id;
+              }
+            }
+          });
+          targetNodeId = fallbackNode;
+        }
+
+        const nodeSequence = [];
+        let curr = targetNodeId;
+        while (curr) {
+          nodeSequence.unshift(curr);
+          curr = previous[curr];
+        }
+
+        const newPath = [{ x: this.pilgrimPos.x, y: this.pilgrimPos.y }];
+        nodeSequence.forEach((nId, idx) => {
+          const pt = MAP_NODES[nId];
+          if (idx === 0 && Math.hypot(pt.x - this.pilgrimPos.x, pt.y - this.pilgrimPos.y) < 12) return;
+          const prevPt = newPath[newPath.length - 1];
+          MAP_EDGES.forEach(edge => {
+            if (this.isCorridorOpen(edge.corridorId)) return;
+            const a = MAP_NODES[edge.from];
+            const b = MAP_NODES[edge.to];
+            const mx = (a.x + b.x) / 2;
+            const my = (a.y + b.y) / 2;
+            const segDx = pt.x - prevPt.x;
+            const segDy = pt.y - prevPt.y;
+            const segLen = Math.hypot(segDx, segDy) || 1;
+            const lenSq = segLen * segLen;
+            const t = Math.max(0, Math.min(1, ((mx - prevPt.x) * segDx + (my - prevPt.y) * segDy) / lenSq));
+            const projX = prevPt.x + t * segDx;
+            const projY = prevPt.y + t * segDy;
+            if (Math.hypot(mx - projX, my - projY) < 26) {
+              const nx = -segDy / segLen;
+              const ny = segDx / segLen;
+              const cand1 = { x: projX + nx * 95, y: projY + ny * 95 };
+              const cand2 = { x: projX - nx * 95, y: projY - ny * 95 };
+              const chosen = Math.hypot(cand1.x - mx, cand1.y - my) >= Math.hypot(cand2.x - mx, cand2.y - my) ? cand1 : cand2;
+              newPath.push(chosen);
+            }
+          });
+          let safeX = pt.x, safeY = pt.y;
+          MAP_EDGES.forEach(edge => {
+            if (this.isCorridorOpen(edge.corridorId)) return;
+            const a = MAP_NODES[edge.from];
+            const b = MAP_NODES[edge.to];
+            const mx = (a.x + b.x) / 2;
+            const my = (a.y + b.y) / 2;
+            const dxM = safeX - mx;
+            const dyM = safeY - my;
+            const dM = Math.hypot(dxM, dyM) || 1;
+            if (dM < 28) {
+              safeX = mx + (dxM / dM) * 82;
+              safeY = my + (dyM / dM) * 82;
+            }
+          });
+          // Detour around partially closed courtyard squares (1, 2, or 3 squares)
+          this.corridors.forEach(corr => {
+            const sq = Number(corr.closedSquares || 0);
+            if (sq > 0 && sq < 4 && corr.center) {
+              const dxC = safeX - corr.center.x;
+              const dyC = safeY - corr.center.y;
+              const dC = Math.hypot(dxC, dyC) || 1;
+              const radius = 26 + sq * 12;
+              if (dC < radius) {
+                safeX = corr.center.x + (dxC / dC) * (radius + 16);
+                safeY = corr.center.y + (dyC / dC) * (radius + 16);
+              }
+            }
+          });
+          newPath.push({ x: safeX, y: safeY });
+        });
+        if (customTargetPoint) newPath.push(customTargetPoint);
+
+        const oldPathStr = JSON.stringify(this.activePath.map(p => `${Math.round(p.x)},${Math.round(p.y)}`));
+        const newPathStr = JSON.stringify(newPath.map(p => `${Math.round(p.x)},${Math.round(p.y)}`));
+        this.activePath = newPath;
+
+        if (triggeredBySecurityClosure && oldPathStr !== newPathStr) {
+          this.wasRerouted = true;
+          const summary = document.getElementById('routeStatusSummary');
+          if (summary) {
+            summary.textContent = this.t('routeRerouted');
+            summary.className = 'text-xs font-bold text-amber-400';
+          }
+          const closedCorrNow = this.getClosedCorridorForNode(this.selectedDest) || this.corridors.find(c => !c.open);
+          if (closedCorrNow) {
+            if (['matafNorth', 'matafSouth', 'matafWest', 'matafEast'].includes(this.selectedDest)) {
+              const nearestOpenLabel = this.t((MAP_NODES[targetNodeId] && MAP_NODES[targetNodeId].labelKey) || 'destMatafNorth');
+              this.triggerProgramClosureAlert(this.t(closedCorrNow.nameKey), nearestOpenLabel);
+            } else {
+              const altKey = this.findAlternateDestination(this.selectedDest);
+              if (altKey && altKey !== this.selectedDest) {
+                this.selectedDest = altKey;
+                this.renderDestinations();
+              }
+              const altLabel = (MAP_NODES[this.selectedDest] && MAP_NODES[this.selectedDest].labelKey)
+                ? this.t(MAP_NODES[this.selectedDest].labelKey)
+                : this.t('destMataf');
+              this.triggerProgramClosureAlert(this.t(closedCorrNow.nameKey), altLabel);
+            }
+          } else {
+            document.getElementById('rerouteAlert')?.classList.remove('hidden');
+          }
+        } else if (!triggeredBySecurityClosure) {
+          this.wasRerouted = false;
+          document.getElementById('rerouteAlert')?.classList.add('hidden');
+          const summary = document.getElementById('routeStatusSummary');
+          if (summary) {
+            summary.textContent = this.t('routeClear');
+            summary.className = 'text-xs font-bold text-emerald-400';
+          }
+        }
+
+        this.updateDirectionHUD();
+        this.refreshAIAdvisor();
+      }
+
+      toggleAIDrawer() {
+        if (this.aiControlLevel === 'none') {
+          this.openAIConsentModal();
+          return;
+        }
+        this.aiDrawerOpen = !this.aiDrawerOpen;
+        document.getElementById('aiAdvisorDrawer')?.classList.toggle('hidden', !this.aiDrawerOpen);
+        if (this.aiDrawerOpen) this.refreshAIAdvisor();
+      }
+
+      getBestCalmDestination() {
+        const hasCrowdedNorth = this.corridors.some(c => c.id === 'c_north' && c.density === 'densityHigh');
+        const openCorridorsCount = this.corridors.filter(c => c.open).length;
+        if (openCorridorsCount < this.corridors.length || hasCrowdedNorth) {
+          return this.elderlyMode ? 'westCourtyard' : 'southCourtyard';
+        }
+        return 'westCourtyard';
+      }
+
+      refreshAIAdvisor() {
+        const tagEl = document.getElementById('aiRouteTag');
+        const nameEl = document.getElementById('aiSuggestedName');
+        const textEl = document.getElementById('aiRecommendationText');
+        if (!tagEl || !nameEl || !textEl) return;
+
+        if (this.aiControlLevel === 'none') {
+          textEl.textContent = 'تم إيقاف المساعد الذكي بناءً على اختيارك.';
+          return;
+        }
+
+        const suggestedKey = this.getBestCalmDestination();
+        nameEl.textContent = this.t(MAP_NODES[suggestedKey].labelKey);
+
+        if (this.aiControlLevel === 'guided') {
+          tagEl.textContent = 'توجيه مباشر';
+          textEl.textContent = 'اتجه إلى الأمام، أو اتجه نحو اليمين حسب المسار المحدد، وهناك المسعى في الجهة الشرقية.';
+          return;
+        }
+
+        const closedCorridor = this.corridors.find(c => !c.open);
+        if (this.wasRerouted && closedCorridor) {
+          tagEl.textContent = this.t('aiRerouteTag');
+          textEl.textContent = this.t('aiAdviceClosed').replace('{corridor}', this.t(closedCorridor.nameKey));
+        } else if (this.elderlyMode) {
+          tagEl.textContent = this.t('aiCalmestTag');
+          textEl.textContent = this.t('aiAdviceElderly');
+        } else {
+          tagEl.textContent = this.t('aiCalmestTag');
+          textEl.textContent = this.t('aiAdviceBase');
+        }
+      }
+
+      applyAISuggestedRoute() {
+        const suggestedKey = this.getBestCalmDestination();
+        this.selectDestination(suggestedKey);
+        this.showToast(`تم اعتماد المسار إلى: ${this.t(MAP_NODES[suggestedKey].labelKey)}`);
+      }
+
+      speakText(text) {
+        const cleanText = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!cleanText) return;
+        this.playVoiceCueTone(false);
+        if (!('speechSynthesis' in window)) return;
+        try {
+          const synth = window.speechSynthesis;
+          if (synth.paused) synth.resume();
+          synth.cancel();
+          const u = new SpeechSynthesisUtterance(cleanText);
+          u.lang = this.lang === 'en' ? 'en-US' : (this.lang === 'ur' ? 'ur-PK' : 'ar-SA');
+          u.rate = 0.96;
+          u.volume = 1;
+          const voices = synth.getVoices ? synth.getVoices() : [];
+          const langPrefix = this.lang === 'en' ? 'en' : (this.lang === 'ur' ? 'ur' : 'ar');
+          const langVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+          const femaleVoice = langVoices.find(v => /female|woman|salma|laila|hoda|naima|amira|zira/i.test(v.name || '')) || langVoices[0];
+          if (femaleVoice) u.voice = femaleVoice;
+          u.pitch = 1.15;
+          u.rate = 0.9;
+          synth.speak(u);
+        } catch (_) {}
+      }
+
+      speakAIAdvice() {
+        const advice = (document.getElementById('aiRecommendationText')?.textContent || '').trim();
+        if (!advice) return;
+        this.playVoiceCueTone(false);
+        this.showToast(`🔊 نطق توصية المساعد الذكي: ${advice}`);
+        if (!('speechSynthesis' in window)) return;
+        try {
+          const synth = window.speechSynthesis;
+          if (synth.paused) synth.resume();
+          synth.cancel();
+          const u = new SpeechSynthesisUtterance(advice);
+          u.lang = this.lang === 'en' ? 'en-US' : (this.lang === 'ur' ? 'ur-PK' : 'ar-SA');
+          u.rate = 0.95;
+          u.volume = 1;
+          const voices = synth.getVoices ? synth.getVoices() : [];
+          const langPrefix = this.lang === 'en' ? 'en' : (this.lang === 'ur' ? 'ur' : 'ar');
+          const langVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+          const femaleVoice = langVoices.find(v => /female|woman|salma|laila|hoda|naima|amira|zira/i.test(v.name || '')) || langVoices[0];
+          if (femaleVoice) u.voice = femaleVoice;
+          u.pitch = 1.15;
+          u.rate = 0.9;
+          synth.speak(u);
+        } catch (_) {}
+      }
+
+      toggleWalkSimulation() {
+        this.isWalking = !this.isWalking;
+        const btn = document.getElementById('walkSimBtn');
+        const txt = document.getElementById('walkSimText');
+        if (this.isWalking) {
+          btn.className = 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition-all';
+          txt.textContent = this.t('stopWalk');
+          const destPt = this.medicTargetPoint || ((this.selectedDest === 'meetingPoint' && this.meetingPoint) ? this.meetingPoint : MAP_NODES[this.selectedDest]);
+          if (destPt && Math.hypot(destPt.x - this.pilgrimPos.x, destPt.y - this.pilgrimPos.y) < 15) {
+            this.pilgrimPos = { x: 0, y: 245 };
+          }
+          this.recalculateRoute(false);
+          if (!this.activePath || this.activePath.length < 2) {
+            const fallbackDest = MAP_NODES[this.selectedDest] || MAP_NODES.matafNorth;
+            this.activePath = [{ x: this.pilgrimPos.x, y: this.pilgrimPos.y }, { x: fallbackDest.x, y: fallbackDest.y }];
+          }
+        } else {
+          btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition-all';
+          txt.textContent = this.t('simulateWalk');
+        }
+      }
+
+      loadMedicalRequests() {
+        try {
+          const saved = localStorage.getItem('khuta_medical_requests');
+          this.medicalRequests = saved ? JSON.parse(saved) : [];
+          if (!Array.isArray(this.medicalRequests)) this.medicalRequests = [];
+        } catch (_) { this.medicalRequests = []; }
+      }
+
+      toggleSmartAIOptionsModal() {
+        document.getElementById('smartAIOptionsModal')?.classList.toggle('hidden');
+      }
+
+      selectSmartAIOption(opt) {
+        document.getElementById('smartAIOptionsModal')?.classList.add('hidden');
+        if (opt === 'no_ai') {
+          this.aiControlLevel = 'none';
+          this.aiDrawerOpen = false;
+          document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+          this.applyAIControlUI();
+          this.showToast('تم اختيار: لا أحتاج مساعد الذكاء الاصطناعي.');
+        } else if (opt === 'full_ai') {
+          this.aiControlLevel = 'full';
+          this.geminiMode = 'supervisor';
+          this.aiDrawerOpen = true;
+          document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+          this.applyAIControlUI();
+          const msg = 'تم تفعيل الذكاء الاصطناعي المتحكم بالكامل لتوجيهك وتحديث مسارك فوراً.';
+          const reply = document.getElementById('geminiReply');
+          if (reply) reply.textContent = msg;
+          this.speakText(msg);
+        } else {
+          this.aiControlLevel = 'guided';
+          this.aiDrawerOpen = false;
+          document.getElementById('aiAdvisorDrawer')?.classList.add('hidden');
+          this.applyAIControlUI();
+          const inst = document.getElementById('navInstruction')?.textContent || 'اتجه إلى الأمام نحو وجهتك.';
+          this.showToast('تم تفعيل التوجيه فقط: ' + inst);
+          this.speakText(inst);
+        }
+      }
+
+      openMedicalRequest() {
+        document.getElementById('medicalRequestModal')?.classList.remove('hidden');
+        this.fillMedicalLocation();
+      }
+
+      closeMedicalRequest() {
+        document.getElementById('medicalRequestModal')?.classList.add('hidden');
+      }
+
+      fillMedicalLocation() {
+        const field = document.getElementById('medicalLocation');
+        const badge = document.getElementById('locationConfirmedBadge');
+        const nearestNode = MAP_NODES[this.findNearestNode(this.pilgrimPos)];
+        const landmarkText = nearestNode && nearestNode.labelKey ? this.t(nearestNode.labelKey) : 'الساحة الغربية';
+        const coordsText = `إحداثيات الخريطة (${Math.round(this.pilgrimPos.x)}, ${Math.round(this.pilgrimPos.y)}) — قرب ${landmarkText}`;
+
+        if (field) field.value = coordsText;
+        if (badge) badge.textContent = '✓ تم تحديد موقعك';
+        this.showToast('✓ تم تحديد موقعك بنجاح.');
+
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(pos => {
+            if (field) {
+              field.value = `${landmarkText} (${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)})`;
+            }
+          }, () => {}, { enableHighAccuracy: true, timeout: 6000, maximumAge: 15000 });
+        }
+      }
+
+      async submitMedicalRequest(event) {
+        event.preventDefault();
+        const sevSelect = document.getElementById('medicalSeverity')?.value || 'normal';
+        const medTypeVal = document.getElementById('medicalType').value;
+        const isUrgentType = ['جلطة صدرية أو ألم حاد بالصدر', 'إصابة كبيرة أو حادث', 'إغماء أو فقدان وعي'].some(u => medTypeVal.includes(u.slice(0, 5)));
+        const severity = sevSelect === 'urgent' || isUrgentType ? 'urgent' : 'normal';
+        let locVal = document.getElementById('medicalLocation').value.trim();
+        if (!locVal) {
+          this.fillMedicalLocation();
+          locVal = document.getElementById('medicalLocation').value.trim();
+        }
+        const request = {
+          id: `KH-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          name: document.getElementById('medicalName').value.trim(),
+          contact: document.getElementById('medicalContact').value.trim(),
+          severity,
+          type: medTypeVal,
+          location: locVal,
+          details: document.getElementById('medicalDetails').value.trim(),
+          mapPoint: { x: this.pilgrimPos.x, y: this.pilgrimPos.y },
+          status: 'new',
+          createdAt: new Date().toISOString()
+        };
+        this.medicalRequests.unshift(request);
+        this.saveMedicalRequests();
+        this.closeMedicalRequest();
+        event.target.reset();
+        this.showToast('تم إرسال البلاغ إلى لوحة المسعفين.');
+        if (this.syncEndpoint) await this.sendToSyncServer('medical-request-created', request);
+      }
+
+      navigateMedicToRequest(id) {
+        const item = this.medicalRequests.find(r => r.id === id);
+        if (!item) return;
+        item.status = 'active';
+        this.activeMedicRequestId = item.id;
+        this.medicResponderPos = { x: -175, y: 0 };
+        this.medicTargetPoint = item.mapPoint && typeof item.mapPoint.x === 'number'
+          ? { x: item.mapPoint.x, y: item.mapPoint.y }
+          : { x: 0, y: -78 };
+        this.saveMedicalRequests();
+        this.drawMedicInteractiveMap();
+        this.showToast(`تم تحديث خريطة المسعف نحو موقع الحالة: ${item.location}`);
+      }
+
+      openFullMedicRouteOnMainMap() {
+        const target = this.medicTargetPoint || { x: 0, y: -78 };
+        this.pilgrimPos = this.medicResponderPos ? { ...this.medicResponderPos } : { x: -175, y: 0 };
+        
+        this.switchView('pilgrim');
+        this.recalculateRoute(false);
+        this.showToast('تم فتح مسار التوجيه على الخريطة الرئيسية.');
+      }
+
+      stepMedicOnMap() {
+        if (!this.medicTargetPoint) {
+          if (this.medicalRequests.length > 0) {
+            this.navigateMedicToRequest(this.medicalRequests[0].id);
+          } else {
+            this.medicTargetPoint = { x: 0, y: -78 };
+            this.medicResponderPos = this.medicResponderPos || { x: -175, y: 0 };
+          }
+        }
+        if (!this.medicResponderPos) this.medicResponderPos = { x: -175, y: 0 };
+        const dx = this.medicTargetPoint.x - this.medicResponderPos.x;
+        const dy = this.medicTargetPoint.y - this.medicResponderPos.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist <= 16) {
+          this.medicResponderPos = { ...this.medicTargetPoint };
+          this.drawMedicInteractiveMap();
+          this.showToast('وصل المسعف إلى موقع الحالة.');
+          return;
+        }
+        const step = 28;
+        this.medicResponderPos.x += (dx / dist) * step;
+        this.medicResponderPos.y += (dy / dist) * step;
+        const dirAr = (Math.abs(dx) >= Math.abs(dy))
+          ? (dx >= 0 ? 'شرقاً' : 'غرباً')
+          : (dy <= 0 ? 'شمالاً' : 'جنوباً');
+        this.drawMedicInteractiveMap();
+        this.showToast(`تقدم المسعف ${dirAr} نحو موقع الحالة.`);
+      }
+
+      drawMedicInteractiveMap() {
+        const canvas = document.getElementById('medicInteractiveCanvas');
+        const statusEl = document.getElementById('medicMapStatusText');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = canvas.clientWidth || 640;
+        const h = canvas.height = canvas.clientHeight || 256;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#160B28';
+        ctx.fillRect(0, 0, w, h);
+
+        // North & East compass markers
+        ctx.fillStyle = '#F3D372';
+        ctx.font = 'bold 12px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('⬆ الشمال (North)', w / 2, 18);
+        ctx.textAlign = 'left';
+        ctx.fillText('الشرق (East) ➔', 14, h / 2);
+
+        const toCanvas = (pt) => ({
+          x: w / 2 + pt.x * 0.95,
+          y: h / 2 + pt.y * 0.45
+        });
+
+        // Draw open/closed edges
+        MAP_EDGES.forEach(edge => {
+          const a = toCanvas(MAP_NODES[edge.from]);
+          const b = toCanvas(MAP_NODES[edge.to]);
+          const open = this.isCorridorOpen(edge.corridorId);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = open ? 'rgba(16, 185, 129, 0.35)' : 'rgba(244, 63, 94, 0.8)';
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        });
+
+        // Draw nodes
+        Object.values(MAP_NODES).forEach(n => {
+          const p = toCanvas(n);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#DDD1F5';
+          ctx.fill();
+        });
+
+        const respPt = this.medicResponderPos || { x: -175, y: 0 };
+        const targPt = this.medicTargetPoint || { x: 0, y: -78 };
+        const rC = toCanvas(respPt);
+        const tC = toCanvas(targPt);
+
+        // Route line from medic to patient
+        ctx.beginPath();
+        ctx.moveTo(rC.x, rC.y);
+        ctx.lineTo(tC.x, tC.y);
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 3.5;
+        ctx.setLineDash([7, 5]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Target marker
+        ctx.beginPath();
+        ctx.arc(tC.x, tC.y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#EF4444';
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 11px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🚑 الحالة', tC.x, tC.y - 12);
+
+        // Medic marker
+        ctx.beginPath();
+        ctx.arc(rC.x, rC.y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#10B981';
+        ctx.fill();
+        ctx.fillStyle = '#6EE7B7';
+        ctx.fillText('✚ المسعف', rC.x, rC.y + 18);
+
+        if (statusEl) {
+          const d = Math.round(Math.hypot(targPt.x - respPt.x, targPt.y - respPt.y) * 0.5);
+          statusEl.textContent = `موقع المسعف (${Math.round(respPt.x)}, ${Math.round(respPt.y)}) ← موقع الحالة (${Math.round(targPt.x)}, ${Math.round(targPt.y)}) • المسافة التقديرية: ${d} م`;
+        }
+      }
+
+      saveMedicalRequests() {
+        try { localStorage.setItem('khuta_medical_requests', JSON.stringify(this.medicalRequests)); } catch (_) {}
+        if (this.channel) this.channel.postMessage({ type: 'MEDICAL_REQUESTS_UPDATE', requests: this.medicalRequests });
+        this.renderMedicalRequests();
+      }
+
+      renderMedicalRequests() {
+        const urgentList = document.getElementById('urgentMedicalRequestsList');
+        const normalList = document.getElementById('normalMedicalRequestsList');
+        const list = document.getElementById('medicalRequestsList');
+        if (!urgentList || !normalList) return;
+
+        const fresh = this.medicalRequests.filter(r => r.status === 'new').length;
+        const active = this.medicalRequests.filter(r => r.status === 'active').length;
+        const newCountEl = document.getElementById('medicNewCount');
+        const activeCountEl = document.getElementById('medicActiveCount');
+        if (newCountEl) newCountEl.textContent = fresh;
+        if (activeCountEl) activeCountEl.textContent = active;
+
+        const makeCard = (r) => {
+          const status = r.status === 'new' ? 'جديد' : r.status === 'active' ? 'قيد الاستجابة' : 'تم التعامل معه';
+          const statusClass = r.status === 'new' ? 'text-amber-300' : r.status === 'active' ? 'text-emerald-300' : 'text-royal-300';
+          const isUrg = r.severity === 'urgent' || ['جلطة', 'إصابة كبيرة', 'إغماء'].some(k => String(r.type || '').includes(k));
+          const borderCls = isUrg ? 'border-rose-500/70 bg-rose-950/35' : 'border-emerald-500/40 bg-royal-950/60';
+          return `
+            <article class="rounded-2xl p-3.5 space-y-2 border ${borderCls}">
+              <div class="flex items-center justify-between gap-2">
+                <strong class="text-white text-sm">${isUrg ? '🚨 ' : '🩺 '}${this.escapeHTML(r.type)}</strong>
+                <span class="text-xs font-black ${statusClass}">${status}</span>
+              </div>
+              <p class="text-xs text-royal-100">الموقع: ${this.escapeHTML(r.location)}</p>
+              <p class="text-xs text-royal-200">الاسم: ${this.escapeHTML(r.name || 'غير محدد')} · التواصل: ${this.escapeHTML(r.contact || 'غير متوفر')}</p>
+              ${r.details ? `<p class="text-xs text-royal-200">التفاصيل: ${this.escapeHTML(r.details)}</p>` : ''}
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="app.navigateMedicToRequest('${r.id}')" class="px-3 py-1.5 rounded-lg bg-gold-500 text-royal-950 text-xs font-black">توجيه المسعف على الخريطة</button>
+                <button onclick="app.updateMedicalStatus('${r.id}','active')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">بدء الاستجابة</button>
+                <button onclick="app.updateMedicalStatus('${r.id}','done')" class="px-3 py-1.5 rounded-lg bg-royal-700 text-white text-xs font-bold">تم التعامل</button>
+              </div>
+            </article>`;
+        };
+
+        const urgentItems = this.medicalRequests.filter(r => r.severity === 'urgent' || ['جلطة', 'إصابة كبيرة', 'إغماء'].some(k => String(r.type || '').includes(k)));
+        const normalItems = this.medicalRequests.filter(r => !urgentItems.includes(r));
+
+        urgentList.innerHTML = urgentItems.length
+          ? urgentItems.map(makeCard).join('')
+          : '<div class="rounded-2xl bg-royal-950/70 p-4 text-center text-xs text-royal-200">لا توجد حالات طارئة حالياً.</div>';
+
+        normalList.innerHTML = normalItems.length
+          ? normalItems.map(makeCard).join('')
+          : '<div class="rounded-2xl bg-royal-950/70 p-4 text-center text-xs text-royal-200">لا توجد حالات عادية حالياً.</div>';
+
+        if (list) list.innerHTML = this.medicalRequests.map(makeCard).join('');
+        setTimeout(() => this.drawMedicInteractiveMap(), 0);
+      }
+
+      updateMedicalStatus(id, status) {
+        const item = this.medicalRequests.find(r => r.id === id);
+        if (!item) return;
+        item.status = status;
+        item.updatedAt = new Date().toISOString();
+        this.saveMedicalRequests();
+        if (this.syncEndpoint) this.sendToSyncServer('medical-request-updated', item);
+      }
+
+      escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      }
+
+      async pullRemoteState() {
+        if (!this.syncEndpoint) return;
+        try {
+          const response = await fetch(this.syncEndpoint, { headers: { 'Accept': 'application/json' } });
+          if (!response.ok) return;
+          const data = await response.json();
+          if (Array.isArray(data.corridors)) {
+            this.corridors = data.corridors;
+            this.onCorridorsChanged(false);
+          }
+          if (Array.isArray(data.medicalRequests)) {
+            this.medicalRequests = data.medicalRequests;
+            try { localStorage.setItem('khuta_medical_requests', JSON.stringify(this.medicalRequests)); } catch (_) {}
+            this.renderMedicalRequests();
+          }
+        } catch (_) {}
+      }
+
+      async sendToSyncServer(type, payload) {
+        if (!this.syncEndpoint) return false;
+        try {
+          const response = await fetch(this.syncEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type, payload })
+          });
+          return response.ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      setGeminiMode(mode) {
+        if (!['guide', 'supervisor', 'researcher'].includes(mode)) return;
+        this.geminiMode = mode;
+        const styles = {
+          guide: ['geminiModeGuide', '🧭 مرشد'],
+          supervisor: ['geminiModeSupervisor', '🛡️ مشرف'],
+          researcher: ['geminiModeResearcher', '🔎 باحث']
+        };
+        Object.entries(styles).forEach(([key, item]) => {
+          const el = document.getElementById(item[0]);
+          if (!el) return;
+          const active = key === mode;
+          el.className = active
+            ? 'rounded-lg border border-gold-400 bg-gold-500 px-2 py-2 text-[11px] font-black text-royal-950'
+            : 'rounded-lg border border-royal-700 bg-royal-900 px-2 py-2 text-[11px] font-bold text-royal-100';
+        });
+      }
+
+      passiveScreenGuide = true;
+
+      togglePassiveScreenGuide() {
+        this.passiveScreenGuide = !this.passiveScreenGuide;
+        const btn = document.getElementById('passiveGuideBtn');
+        if (btn) {
+          btn.textContent = this.passiveScreenGuide ? 'مفعل' : 'متوقف';
+          btn.className = this.passiveScreenGuide
+            ? 'px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-black'
+            : 'px-2.5 py-1 rounded-lg bg-royal-800 text-royal-300 text-[11px] font-bold';
+        }
+        this.showToast(this.passiveScreenGuide
+          ? 'تم تفعيل التوجيه المستمر على الشاشة تلقائياً.'
+          : 'تم إيقاف التوجيه التلقائي على الشاشة.');
+      }
+
+      resolveDestinationFromText(text) {
+        const q = text.toLowerCase();
+        const matchers = [
+          { dest: 'buses', keys: ['باص', 'باصات', 'حافلة', 'حافلات', 'نقل', 'bus', 'buses'] },
+          { dest: 'fireExtinguishers', keys: ['طفايات', 'طفاية', 'حريق', 'سلامة', 'إطفاء', 'fire', 'extinguisher'] },
+          { dest: 'matafNorth', keys: ['طواف', 'صحن', 'الكعبة', 'mataf', 'kaaba'] },
+          { dest: 'masaSafa', keys: ['مسعى', 'المسعى', 'صفا', 'الصفا', 'مروة', 'المروة', 'masa', 'safa'] },
+          { dest: 'fahdGate', keys: ['ملك فهد', 'فهد', 'fahd'] },
+          { dest: 'abdulazizGate', keys: ['عبدالعزيز', 'عبد العزيز', 'abdulaziz'] },
+          { dest: 'restrooms', keys: ['دورات', 'مياه', 'وضوء', 'حمام', 'restroom', 'toilet'] },
+          { dest: 'eastGate', keys: ['البوابة الشرقية', 'بوابة الشرقية', 'الشرقية', 'شرقية', 'east gate'] },
+          { dest: 'salamGate', keys: ['باب السلام', 'السلام', 'salam'] },
+          { dest: 'eastCourtyard', keys: ['هاف مليون', 'half million', 'كافيه', 'مقهى', 'قهوة', 'ساحة شرق', 'الساحة الشرقية', 'east'] },
+          { dest: 'westCourtyard', keys: ['ساحة غرب', 'الغربية', 'ساحات خارجية', 'الساحات الخارجية', 'الخارجية', 'west'] },
+          { dest: 'southCourtyard', keys: ['ساحة جنوب', 'الجنوبية', 'ساحات خارجية', 'الساحات الخارجية', 'south'] },
+          { dest: 'northCourtyard', keys: ['ساحة شمال', 'الشمالية', 'north'] }
+        ];
+        for (const m of matchers) {
+          if (m.keys.some(k => q.includes(k))) return m.dest;
+        }
+        return null;
+      }
+
+      handleMedicVoiceCommand(question) {
+        const q = question.toLowerCase();
+        const wantsMedic = ['مسعف', 'إسعاف', 'اسعاف', 'منقذ', 'منقذين', 'طوارئ', 'أرسل لهم', 'ارسل لهم', 'كلم المسعف'].some(k => q.includes(k));
+        if (!wantsMedic) return false;
+
+        this.openMedicalRequest();
+        this.fillMedicalLocation();
+
+        const phoneMatch = question.match(/05\d{7,8}|\b\d{9,12}\b/);
+        if (phoneMatch) {
+          const contactEl = document.getElementById('medicalContact');
+          if (contactEl) contactEl.value = phoneMatch[0];
+        }
+
+        const nameMatch = question.match(/اسمي\s+([^\s،,.]+(?:\s+[^\s،,.]+)?)/);
+        if (nameMatch) {
+          const nameEl = document.getElementById('medicalName');
+          if (nameEl) nameEl.value = nameMatch[1].trim();
+        }
+
+        const detailsEl = document.getElementById('medicalDetails');
+        if (detailsEl && !detailsEl.value) {
+          detailsEl.value = question;
+        }
+
+        const reply = document.getElementById('geminiReply');
+        if (reply) {
+          reply.textContent = 'فتحت لك نافذة المسعفين وحددت موقعك تلقائياً وأدرجت بياناتك. راجعها واضغط (إرسال طلب المساعدة) لإرسالها فوراً.';
+        }
+        this.showToast('🚑 تم فتح نموذج المسعفين وتحديد موقعك تلقائياً');
+        return true;
+      }
+
+      async askGemini() {
+        const input = document.getElementById('geminiQuestion');
+        const reply = document.getElementById('geminiReply');
+        const question = input?.value.trim();
+        if (!question) {
+          reply.textContent = 'قل لي وجهتك أو حاجتك، مثل: أبغى أروح هاف مليون، الباصات، طفايات الحريق، أو أكلم المسعف.';
+          return;
+        }
+        if (this.handleMedicVoiceCommand(question)) {
+          return;
+        }
+        const matchedDest = this.resolveDestinationFromText(question);
+        if (matchedDest) {
+          this.selectDestination(matchedDest);
+          const destName = this.t(MAP_NODES[matchedDest].labelKey);
+          const instNow = document.getElementById('navInstruction')?.textContent || '';
+          const msg = `أبشر، تم تغيير وجهتك فوراً إلى ${destName} وتحديث الخط الذهبي على الخريطة. ${instNow}`;
+          reply.textContent = msg;
+          this.showToast(`🧭 ${msg}`);
+          this.speakText(msg);
+          return;
+        }
+        const storedKey = (() => { try { return localStorage.getItem('khuta_gemini_api_key') || ''; } catch (_) { return ''; } })();
+        const activeKey = (this.geminiApiKey || storedKey || '').trim();
+        if (activeKey && !this.geminiEndpoint) {
+          reply.textContent = 'جارٍ الاتصال بـ Gemini…';
+          try {
+            const sysPrompt = `أنت مساعد خُطى الملاحي للمسجد الحرام والساحات. أجب بإيجاز ووضوح بالعربية. الوجهة الحالية: ${this.selectedDest}.`;
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(activeKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: `${sysPrompt}
+السؤال: ${question}` }] }]
+              })
+            });
+            const data = await res.json();
+            const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'تم استلام طلبك.';
+            reply.textContent = aiText;
+            this.speakText(aiText);
+            return;
+          } catch (_) {
+            reply.textContent = 'تعذر الاتصال المباشر بـ Gemini، تم إبقاء التوجيه الفوري المدمج.';
+            return;
+          }
+        }
+        if (!this.geminiEndpoint) {
+          const instNow = document.getElementById('navInstruction')?.textContent || 'اتجه إلى الأمام نحو وجهتك المحددة.';
+          const msg = `أبشر، بحسب موقعك الحالي: ${instNow} — ويمكنك طلب أي وجهة مثل المسعى أو صحن الطواف أو البوابة الشرقية لتحديث المسار فوراً.`;
+          reply.textContent = msg;
+          this.speakText(msg);
+          return;
+        }
+        reply.textContent = 'جارٍ تجهيز الإجابة باللغة العربية الفصحى…';
+        try {
+          const response = await fetch(this.geminiEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              message: question,
+              language: this.lang,
+              mode: this.geminiMode,
+              destination: this.selectedDest,
+              openCorridors: this.corridors.filter(c => c.open).map(c => c.id),
+              closedCorridors: this.corridors.filter(c => !c.open).map(c => c.id)
+            })
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const data = await response.json();
+          reply.textContent = data.reply || data.text || 'لم ترد إجابة واضحة.';
+        } catch (_) {
+          reply.textContent = 'تعذر الاتصال بخدمة جيميناي حالياً، وسأواصل توجيهك صوتياً.';
+          this.speakText(reply.textContent);
+        }
+      }
+
+      renderSecurityDashboard() {
+        const container = document.getElementById('corridorsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        let openCount = 0;
+        let closedCount = 0;
+
+        this.corridors.forEach(corridor => {
+          const sq = Number(corridor.closedSquares || 0);
+          const isFullClosed = (!corridor.open || sq >= 4);
+          const isPartialClosed = (corridor.open && sq > 0 && sq < 4);
+
+          if (!isFullClosed && !isPartialClosed) openCount++;
+          else closedCount++;
+
+          const card = document.createElement('div');
+          card.className = isFullClosed
+            ? 'rounded-2xl p-4 bg-rose-950/80 border-2 border-rose-500 flex flex-col gap-3 transition-all shadow-lg'
+            : (isPartialClosed
+              ? 'rounded-2xl p-4 bg-amber-950/60 border-2 border-amber-400/80 flex flex-col gap-3 transition-all shadow-lg'
+              : 'glass-royal rounded-2xl p-4 border border-royal-700/70 flex flex-col gap-3 transition-all');
+
+          const statusPill = isFullClosed
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-500 text-white">مغلقة بالكامل (4/4 مربعات)</span>`
+            : (isPartialClosed
+              ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400 text-royal-950">إغلاق جزئي (${sq} من 4 مربعات)</span>`
+              : `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">${this.t('statusOpen')}</span>`);
+
+          const btnStyle = (level) => {
+            const active = (sq === level);
+            if (level === 0) {
+              return active
+                ? 'px-3 py-2 rounded-xl bg-emerald-500 text-royal-950 font-black text-xs shadow'
+                : 'px-3 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-emerald-300 border border-emerald-500/40 font-bold text-xs';
+            }
+            if (level === 4) {
+              return active
+                ? 'px-3 py-2 rounded-xl bg-rose-600 text-white font-black text-xs shadow'
+                : 'px-3 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-rose-300 border border-rose-500/40 font-bold text-xs';
+            }
+            return active
+              ? 'px-3 py-2 rounded-xl bg-amber-400 text-royal-950 font-black text-xs shadow'
+              : 'px-3 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-amber-200 border border-amber-400/40 font-bold text-xs';
+          };
+
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h4 class="font-extrabold text-white text-base sm:text-lg">${this.t(corridor.nameKey)}</h4>
+                ${statusPill}
+              </div>
+              <span class="text-xs text-royal-200">${this.t(corridor.density)}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="app.setCorridorClosureLevel('${corridor.id}', 0)" class="${btnStyle(0)}">🔓 مفتوح بالكامل</button>
+              <button onclick="app.setCorridorClosureLevel('${corridor.id}', 1)" class="${btnStyle(1)}">🟧 قفل مربع معين (1)</button>
+              <button onclick="app.setCorridorClosureLevel('${corridor.id}', 2)" class="${btnStyle(2)}">🟧 قفل مربعين (2)</button>
+              <button onclick="app.setCorridorClosureLevel('${corridor.id}', 3)" class="${btnStyle(3)}">🟧 قفل 3 مربعات (3)</button>
+              <button onclick="app.setCorridorClosureLevel('${corridor.id}', 4)" class="${btnStyle(4)}">🔒 قفل الساحة كاملة</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+
+        document.getElementById('statOpenCount').textContent = openCount;
+        document.getElementById('statClosedCount').textContent = closedCount;
+      }
+
+      isPilgrimInsideZone(corridor) {
+        if (!corridor || !corridor.center) return false;
+        return Math.hypot(this.pilgrimPos.x - corridor.center.x, this.pilgrimPos.y - corridor.center.y) < 95;
+      }
+
+      findNearestOpenExitGate(corridor) {
+        const exitGates = ['salamGate', 'fahdGate', 'abdulazizGate', 'eastGate'];
+        let bestGate = 'salamGate';
+        let bestDist = Infinity;
+        exitGates.forEach(gk => {
+          const gNode = MAP_NODES[gk];
+          if (!gNode) return;
+          if (this.getClosedCorridorForNode(gk)) return;
+          const d = Math.hypot(gNode.x - this.pilgrimPos.x, gNode.y - this.pilgrimPos.y);
+          if (d < bestDist) {
+            bestDist = d;
+            bestGate = gk;
+          }
+        });
+        return bestGate;
+      }
+
+      setCorridorClosureLevel(corridorId, squaresCount) {
+        const target = this.corridors.find(c => c.id === corridorId);
+        if (!target) return;
+        target.closedSquares = squaresCount;
+        target.open = (squaresCount < 4);
+        this.broadcastCorridors();
+        this.renderSecurityDashboard();
+        this.onCorridorsChanged(true);
+
+        const zoneName = this.t(target.nameKey);
+        const insideNow = this.isPilgrimInsideZone(target);
+
+        if (squaresCount === 0) {
+          const msg = `تم فتح ${zoneName} بالكامل.`;
+          this.showToast(msg);
+          this.speakText(msg);
+          return;
+        }
+
+        if (squaresCount >= 4) {
+          if (insideNow) {
+            const exitGateKey = this.findNearestOpenExitGate(target);
+            const exitGateName = this.t(MAP_NODES[exitGateKey].labelKey);
+            this.selectedDest = exitGateKey;
+            this.renderDestinations();
+            this.recalculateRoute(false);
+            const msg = `${zoneName} تم غلقها بالكامل وأنت بداخلها؛ يمكنك الخروج والتوجه مباشرة عبر الباب المفتوح (${exitGateName}).`;
+            this.triggerProgramClosureAlert(zoneName, `الباب المفتوح (${exitGateName})`);
+            this.speakText(msg);
+          } else {
+            const altKey = this.findAlternateDestination(target.nodes[0] || 'northCourtyard');
+            const altLabel = this.t(MAP_NODES[altKey].labelKey);
+            this.selectedDest = altKey;
+            this.renderDestinations();
+            this.recalculateRoute(false);
+            this.isWalking = true;
+            const msg = `${zoneName} تم غلقها بالكامل، وتم تحويل مسارك مباشرة على الخريطة نحو ${altLabel}.`;
+            this.triggerProgramClosureAlert(zoneName, altLabel);
+            this.speakText(msg);
+          }
+        } else {
+          const sqLabel = squaresCount === 1 ? 'مربع واحد' : (squaresCount === 2 ? 'مربعين' : '3 مربعات');
+          const msg = insideNow
+            ? `تنبيه في ${zoneName}: تم إغلاق ${sqLabel} فقط، وباقي مربعات الساحة مفتوحة ويمكنك التحرك أو الخروج من الباب المفتوح.`
+            : `تنبيه في ${zoneName}: تم إغلاق ${sqLabel}، وتم تعديل مسارك لتجاوز المربعات المغلقة داخل الساحة.`;
+          this.showToast(msg);
+          this.speakText(msg);
+        }
+      }
+
+      toggleCorridor(corridorId) {
+        const target = this.corridors.find(c => c.id === corridorId);
+        if (!target) return;
+        this.setCorridorClosureLevel(corridorId, target.open ? 4 : 0);
+      }
+
+      resetAllCorridors() {
+        this.corridors.forEach(c => { c.open = true; c.closedSquares = 0; });
+        this.broadcastCorridors();
+        this.renderSecurityDashboard();
+        this.onCorridorsChanged(false);
+      }
+
+      onCorridorsChanged(fromSecurityAction) {
+        this.recalculateRoute(fromSecurityAction);
+      }
+
+      initCanvas() {
+        this.canvas = document.getElementById('haramCanvas');
+        this.ctx = this.canvas.getContext('2d');
+
+        const startDrag = (x, y) => {
+          this.isDragging = true;
+          this.lastPointer = { x, y };
+        };
+        const moveDrag = (x, y) => {
+          if (!this.isDragging) return;
+          const dx = x - this.lastPointer.x;
+          this.camRotation += dx * 0.008;
+          this.lastPointer = { x, y };
+        };
+        const endDrag = () => { this.isDragging = false; };
+
+        this.canvas.addEventListener('mousedown', e => startDrag(e.clientX, e.clientY));
+        window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+        window.addEventListener('mouseup', endDrag);
+
+        this.canvas.addEventListener('touchstart', e => {
+          if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        this.canvas.addEventListener('touchmove', e => {
+          if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        this.canvas.addEventListener('touchend', endDrag);
+
+        window.addEventListener('resize', () => this.resizeCanvas());
+        this.resizeCanvas();
+
+        const loop = (timestamp) => {
+          this.updateSimulation();
+          this.drawScene(timestamp);
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      }
+
+      resizeCanvas() {
+        const container = document.getElementById('canvasContainer');
+        if (!container || !this.canvas) return;
+        const rect = container.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        this.canvas.width = Math.max(300, rect.width * dpr);
+        this.canvas.height = Math.max(300, rect.height * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.viewWidth = rect.width;
+        this.viewHeight = rect.height;
+      }
+
+      zoomMap(delta) {
+        this.camZoom = Math.min(2.0, Math.max(0.7, this.camZoom + delta));
+      }
+
+      resetCamera() {
+        this.camRotation = -0.35;
+        this.camZoom = this.elderlyMode ? 1.15 : 0.92;
+      }
+
+      project(x, y, z = 0) {
+        const cos = Math.cos(this.camRotation);
+        const sin = Math.sin(this.camRotation);
+        const rx = x * cos - y * sin;
+        const ry = x * sin + y * cos;
+        const screenX = (this.viewWidth / 2) + rx * this.camZoom + this.camOffset.x;
+        const screenY = (this.viewHeight / 2) + (ry * this.camPitch - z) * this.camZoom + this.camOffset.y;
+        return { x: screenX, y: screenY };
+      }
+
+      updateSimulation() {
+        if (!this.isWalking || this.activePath.length < 2) return;
+
+        const target = this.activePath[1];
+        const dx = target.x - this.pilgrimPos.x;
+        const dy = target.y - this.pilgrimPos.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 2.2) {
+          this.pilgrimPos.x = target.x;
+          this.pilgrimPos.y = target.y;
+          this.activePath.shift();
+          this.updateDirectionHUD();
+          if (this.activePath.length < 2) {
+            this.isWalking = false;
+            
+            document.getElementById('walkSimBtn').className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center gap-2 transition-all';
+            document.getElementById('walkSimText').textContent = this.t('simulateWalk');
+            this.speakInstruction(false);
+          }
+        } else {
+          const speed = 1.15;
+          this.pilgrimHeading = Math.atan2(dy, dx);
+          const nextX = this.pilgrimPos.x + Math.cos(this.pilgrimHeading) * speed;
+          const nextY = this.pilgrimPos.y + Math.sin(this.pilgrimHeading) * speed;
+          const isPointBlocked = (qx, qy) => MAP_EDGES.some(edge => {
+            if (this.isCorridorOpen(edge.corridorId)) return false;
+            const a = MAP_NODES[edge.from];
+            const b = MAP_NODES[edge.to];
+            const mx = (a.x + b.x) / 2;
+            const my = (a.y + b.y) / 2;
+            const vx = b.x - a.x;
+            const vy = b.y - a.y;
+            const len2 = vx * vx + vy * vy || 1;
+            const u = Math.max(0, Math.min(1, ((qx - a.x) * vx + (qy - a.y) * vy) / len2));
+            const px = a.x + u * vx;
+            const py = a.y + u * vy;
+            return Math.hypot(qx - mx, qy - my) < 95 || Math.hypot(qx - px, qy - py) < 82;
+          });
+
+          if (isPointBlocked(nextX, nextY)) {
+            const angles = [0.6, -0.6, 1.2, -1.2, 1.8, -1.8, Math.PI];
+            for (const ang of angles) {
+              const candX = this.pilgrimPos.x + Math.cos(this.pilgrimHeading + ang) * (speed * 1.6);
+              const candY = this.pilgrimPos.y + Math.sin(this.pilgrimHeading + ang) * (speed * 1.6);
+              if (!isPointBlocked(candX, candY)) {
+                this.pilgrimPos.x = candX;
+                this.pilgrimPos.y = candY;
+                break;
+              }
+            }
+            if (this.activePath.length > 2) {
+              this.activePath.splice(1, 1);
+            }
+            this.recalculateRoute(true);
+            this.updateDirectionHUD();
+            return;
+          }
+          this.pilgrimPos.x = nextX;
+          this.pilgrimPos.y = nextY;
+          // تتبع سلس للمعتمر على الخريطة مثل خرائط قوقل
+          const cos = Math.cos(this.camRotation);
+          const sin = Math.sin(this.camRotation);
+          const rx = this.pilgrimPos.x * cos - this.pilgrimPos.y * sin;
+          const ry = this.pilgrimPos.x * sin + this.pilgrimPos.y * cos;
+          const desiredOffsetX = -rx * this.camZoom;
+          const desiredOffsetY = -(ry * this.camPitch) * this.camZoom;
+          this.camOffset.x += (desiredOffsetX - this.camOffset.x) * 0.18;
+          this.camOffset.y += (desiredOffsetY - this.camOffset.y) * 0.18;
+          this.updateDirectionHUD();
+          if (this.channel && Math.random() < 0.25) {
+            this.channel.postMessage({ type: 'PILGRIM_POS_SYNC', pos: this.pilgrimPos, dest: this.selectedDest });
+          }
+        }
+      }
+
+      drawScene(timestamp = 0) {
+        if (!this.ctx || this.currentView !== 'pilgrim') return;
+        const ctx = this.ctx;
+        const w = this.viewWidth;
+        const h = this.viewHeight;
+
+        const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+        bgGrad.addColorStop(0, '#F7E7C4');
+        bgGrad.addColorStop(0.55, '#EFE0B6');
+        bgGrad.addColorStop(1, '#E2CFA1');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        this.drawIsometricFloor(ctx);
+        ctx.save();
+        ctx.fillStyle = '#23143D';
+        ctx.font = 'bold 12px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('⬆ الشمال (North)', w * 0.5, 22);
+        ctx.fillText('⬇ الجنوب (South)', w * 0.5, h - 14);
+        ctx.textAlign = 'left';
+        ctx.fillText('الشرق (East) ➔', 18, h * 0.5);
+        ctx.textAlign = 'right';
+        ctx.fillText('⬅ الغرب (West)', w - 18, h * 0.5);
+        ctx.restore();
+        this.drawExternalCourtyards(ctx);
+        this.drawMapLandscaping(ctx);
+
+        this.drawExpandedHaramContext(ctx);
+        this.drawMasaBuilding(ctx);
+
+        MAP_EDGES.forEach(edge => {
+          const isOpen = this.isCorridorOpen(edge.corridorId);
+          if (isOpen) return;
+
+          const p1 = this.project(MAP_NODES[edge.from].x, MAP_NODES[edge.from].y, 2);
+          const p2 = this.project(MAP_NODES[edge.to].x, MAP_NODES[edge.to].y, 2);
+
+          // رسم المسار المغلق بخط أحمر متقطع واضح فوق المباني
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = '#EF4444';
+          ctx.lineWidth = 4 * this.camZoom;
+          ctx.setLineDash([8 * this.camZoom, 5 * this.camZoom]);
+          ctx.stroke();
+          ctx.restore();
+
+          // شارة إغلاق واضحة في منتصف المسار
+          const midX = (p1.x + p2.x) / 2;
+          const midY = (p1.y + p2.y) / 2;
+          const dx = p2.x - p1.x;
+          const dy = p2.y - p1.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const perpX = -dy / len;
+          const perpY = dx / len;
+          const halfLen = 18 * this.camZoom;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(midX - perpX * halfLen, midY - perpY * halfLen);
+          ctx.lineTo(midX + perpX * halfLen, midY + perpY * halfLen);
+          ctx.strokeStyle = '#DC2626';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          ctx.font = `bold ${Math.max(10, Math.round(10.5 * this.camZoom))}px Cairo, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = '#991B1B';
+          ctx.lineWidth = 3;
+          ctx.strokeText('مغلق', midX, midY - 12 * this.camZoom);
+          ctx.fillText('مغلق', midX, midY - 12 * this.camZoom);
+          ctx.restore();
+        });
+
+        if (this.activePath.length >= 2) {
+          const projectedPts = this.activePath.map(pt => this.project(pt.x, pt.y, 2));
+
+          ctx.beginPath();
+          projectedPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+          ctx.strokeStyle = 'rgba(255, 220, 130, 0.52)';
+          ctx.lineWidth = 18 * this.camZoom;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+
+          ctx.beginPath();
+          projectedPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+          ctx.strokeStyle = '#EAB308';
+          ctx.lineWidth = 7 * this.camZoom;
+          ctx.stroke();
+
+          ctx.beginPath();
+          projectedPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+          ctx.setLineDash([8 * this.camZoom, 10 * this.camZoom]);
+          ctx.lineDashOffset = -(timestamp * 0.03);
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.5 * this.camZoom;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        this.draw3DKaaba(ctx);
+
+        Object.entries(MAP_NODES).forEach(([id, node]) => {
+          if (!node.isDest) return;
+          const pos = this.project(node.x, node.y, 4);
+          const isSelected = (this.selectedDest === id);
+
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, (isSelected ? 13 : 9) * this.camZoom, 0, Math.PI * 2);
+          ctx.fillStyle = isSelected ? '#D4AF37' : '#23143D';
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = isSelected ? '#FFFFFF' : '#D4AF37';
+          ctx.stroke();
+
+          const label = this.t(node.labelKey);
+          ctx.font = `bold ${Math.round((this.elderlyMode ? 14 : 11.5) * this.camZoom)}px Cairo, sans-serif`;
+          const textW = ctx.measureText(label).width + 16;
+          const boxY = pos.y - (26 * this.camZoom);
+
+          ctx.fillStyle = isSelected ? 'rgba(212, 175, 55, 0.96)' : 'rgba(22, 11, 40, 0.9)';
+          this.roundRect(ctx, pos.x - textW / 2, boxY - 11, textW, 22, 11);
+          ctx.fill();
+
+          ctx.fillStyle = isSelected ? '#160B28' : '#FAF8FF';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, pos.x, boxY);
+        });
+
+        if (this.meetingPoint) {
+          const mp = this.project(this.meetingPoint.x, this.meetingPoint.y, 6);
+          ctx.beginPath();
+          ctx.arc(mp.x, mp.y, 12 * this.camZoom, 0, Math.PI * 2);
+          ctx.fillStyle = '#A855F7';
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+        }
+
+
+
+        const pScreen = this.project(this.pilgrimPos.x, this.pilgrimPos.y, 5);
+        const pulse = (Math.sin(timestamp * 0.005) + 1) * 0.5;
+
+        ctx.beginPath();
+        ctx.arc(pScreen.x, pScreen.y, (16 + pulse * 10) * this.camZoom, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(243, 211, 114, ${0.35 - pulse * 0.25})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(pScreen.x, pScreen.y, 9 * this.camZoom, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#D4AF37';
+        ctx.stroke();
+      }
+
+      drawIsometricFloor(ctx) {
+        const corners = [[-390, -300], [390, -300], [390, 300], [-390, 300]];
+        const top = corners.map(([x, y]) => this.project(x, y, -4));
+        const lower = corners.map(([x, y]) => this.project(x, y, -26));
+
+        ctx.beginPath();
+        top.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fillStyle = '#D7C18F';
+        ctx.fill();
+
+        ctx.beginPath();
+        top.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        lower.slice().reverse().forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.fillStyle = '#B99E69';
+        ctx.fill();
+
+        ctx.beginPath();
+        top.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+        ctx.closePath();
+        const marble = ctx.createLinearGradient(0, 0, this.viewWidth, this.viewHeight);
+        marble.addColorStop(0, '#FFF9E9');
+        marble.addColorStop(0.5, '#F3E8D0');
+        marble.addColorStop(1, '#E8D8B8');
+        ctx.fillStyle = marble;
+        ctx.fill();
+        ctx.strokeStyle = '#BDA66F';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Outer architectural gallery ring & pillars around Mataf
+        const galleryRadius = 158;
+        ctx.beginPath();
+        for (let a = 0; a <= 72; a++) {
+          const t = a / 72 * Math.PI * 2;
+          const q = this.project(Math.cos(t) * galleryRadius, Math.sin(t) * galleryRadius, 0);
+          a ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(232, 214, 174, 0.35)';
+        ctx.fill();
+        ctx.strokeStyle = '#C5AC74';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Mataf concentric rings
+        [132, 116, 98, 72].forEach((r, i) => {
+          ctx.beginPath();
+          for (let a = 0; a <= 72; a++) {
+            const t = a / 72 * Math.PI * 2;
+            const q = this.project(Math.cos(t) * r, Math.sin(t) * r, -1);
+            a ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y);
+          }
+          ctx.closePath();
+          ctx.fillStyle = i === 0 ? 'rgba(222, 210, 181, .22)' : 'rgba(255, 255, 255, .14)';
+          ctx.fill();
+          ctx.strokeStyle = i === 1 ? '#C8B88F' : 'rgba(177, 157, 111, .55)';
+          ctx.lineWidth = i === 1 ? 2 : 1;
+          ctx.stroke();
+        });
+
+        // Subtle walkways & plazas
+        const walkWays = [
+          [[-350, 0], [350, 0]],
+          [[0, -270], [0, 270]],
+          [[-165, -90], [165, -90]],
+          [[-165, 90], [165, 90]]
+        ];
+        walkWays.forEach(([a, b]) => {
+          const p1 = this.project(a[0], a[1], -0.5);
+          const p2 = this.project(b[0], b[1], -0.5);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = 'rgba(255, 252, 240, 0.55)';
+          ctx.lineWidth = 10 * this.camZoom;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        });
+
+        // تم تخفيف العناصر الزائدة لإبقاء الخريطة واضحة ونظيفة
+      }
+
+      drawExternalCourtyards(ctx) {
+        const zones = [
+          { id: 'c_fahd',  x: -248, y: 0,    w: 96,  h: 196, fill: '#B8D6A0', edge: '#759D68' },
+          { id: 'c_south', x: 0,    y: 244,  w: 236, h: 64,  fill: '#C6DDA8', edge: '#7FA16A' },
+          { id: 'c_masa',  x: 248,  y: -15,  w: 96,  h: 184, fill: '#B7D8B1', edge: '#719D78' },
+          { id: 'c_nyard', x: 0,    y: -235, w: 226, h: 62,  fill: '#D5E4B7', edge: '#8BA878' }
+        ];
+        zones.forEach(z => {
+          const hw = z.w / 2, hh = z.h / 2;
+          const pts = [[z.x - hw, z.y - hh], [z.x + hw, z.y - hh], [z.x + hw, z.y + hh], [z.x - hw, z.y + hh]]
+            .map(([x, y]) => this.project(x, y, -1));
+          ctx.beginPath();
+          pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+          ctx.closePath();
+          ctx.fillStyle = z.fill;
+          ctx.fill();
+          ctx.strokeStyle = z.edge;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Render the 4 sub-squares of the courtyard and highlight closed squares (1, 2, 3, or 4)
+          const corr = this.corridors.find(c => c.id === z.id);
+          const closedSq = corr ? Number(corr.closedSquares || (corr.open ? 0 : 4)) : 0;
+          const subOffsets = [
+            [-hw / 2, -hh / 2],
+            [ hw / 2, -hh / 2],
+            [-hw / 2,  hh / 2],
+            [ hw / 2,  hh / 2]
+          ];
+          subOffsets.forEach(([ox, oy], idx) => {
+            const shw = hw / 2 - 2;
+            const shh = hh / 2 - 2;
+            const cx = z.x + ox;
+            const cy = z.y + oy;
+            const sPts = [[cx - shw, cy - shh], [cx + shw, cy - shh], [cx + shw, cy + shh], [cx - shw, cy + shh]]
+              .map(([x, y]) => this.project(x, y, 0.5));
+            const isClosedSq = idx < closedSq;
+            ctx.beginPath();
+            sPts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
+            ctx.closePath();
+            if (isClosedSq) {
+              // تظليل أحمر خفيف + إطار واضح للمربع المغلق
+              ctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
+              ctx.fill();
+              ctx.strokeStyle = '#EF4444';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+
+              const mid = this.project(cx, cy, 4);
+              ctx.save();
+              ctx.font = `bold ${Math.max(10, Math.round(10 * this.camZoom))}px Cairo, sans-serif`;
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = '#FFFFFF';
+              ctx.strokeStyle = '#991B1B';
+              ctx.lineWidth = 3;
+              ctx.strokeText('مغلق', mid.x, mid.y);
+              ctx.fillText('مغلق', mid.x, mid.y);
+              ctx.restore();
+            } else {
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          });
+        });
+      }
+
+      drawMapLandscaping(ctx) {
+        // Palm trees removed per request; clean architectural plaza & small buildings only
+      }
+
+      drawMasaBuilding(ctx) {
+        // 3D extruded Masa (Safa & Marwa) corridor block with arches
+        const s = this.project(145, -90, 0);
+        const topPts = [[145, -90], [185, -90], [185, 65], [145, 65]].map(([x, y]) => this.project(x, y, 16));
+        const basePts = [[145, -90], [185, -90], [185, 65], [145, 65]].map(([x, y]) => this.project(x, y, 0));
+
+        ctx.beginPath();
+        basePts.forEach((c, idx) => idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
+        ctx.closePath();
+        ctx.fillStyle = '#C5AD7E';
+        ctx.fill();
+
+        ctx.beginPath();
+        topPts.forEach((c, idx) => idx === 0 ? ctx.moveTo(c.x, c.y) : ctx.lineTo(c.x, c.y));
+        ctx.closePath();
+        ctx.fillStyle = '#E8D6B0';
+        ctx.fill();
+        ctx.strokeStyle = '#9E8250';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Safa & Marwa markers
+        const safa = this.project(165, 45, 18);
+        const marwa = this.project(165, -75, 18);
+        ctx.font = `bold ${Math.round(11 * this.camZoom)}px Cairo, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#23143D';
+        ctx.fillText('الصفا', safa.x, safa.y);
+        ctx.fillText('المروة', marwa.x, marwa.y);
+        void s;
+      }
+
+      drawExpandedHaramContext(ctx) {
+        const scale = this.camZoom;
+        const places = [
+          { x: 0,    y: 285,  icon: '✚',  label: 'الإسعافات الأولية' },
+          { x: -215, y: 185,  icon: '💧', label: 'دورات المياه' }
+        ];
+        places.forEach(place => {
+          const p = this.project(place.x, place.y, 5);
+          ctx.font = `${Math.max(9.5, 10.5 * scale)}px Cairo, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const labelW = ctx.measureText(place.label).width + 16 * scale;
+          ctx.fillStyle = 'rgba(255, 250, 235, .96)';
+          this.roundRect(ctx, p.x - labelW / 2, p.y - 28 * scale, labelW, 18 * scale, 9 * scale);
+          ctx.fill();
+          ctx.strokeStyle = '#B99E69';
+          ctx.lineWidth = 1 * scale;
+          ctx.stroke();
+          ctx.fillStyle = '#23143D';
+          ctx.fillText(place.label, p.x, p.y - 19 * scale);
+          ctx.font = `${15 * scale}px sans-serif`;
+          ctx.fillText(place.icon, p.x, p.y + 1 * scale);
+        });
+      }
+
+      draw3DKaaba(ctx) {
+        const s = 22, h = 34;
+        const b = [this.project(-s, -s, 0), this.project(s, -s, 0), this.project(s, s, 0), this.project(-s, s, 0)];
+        const t = [this.project(-s, -s, h), this.project(s, -s, h), this.project(s, s, h), this.project(-s, s, h)];
+        const faces = [
+          { idx: [0, 1], shade: '#140D1F' },
+          { idx: [1, 2], shade: '#1D132B' },
+          { idx: [2, 3], shade: '#110A1A' },
+          { idx: [3, 0], shade: '#241836' }
+        ];
+        faces.sort((a, c) => ((b[a.idx[0]].y + b[a.idx[1]].y) / 2) - ((b[c.idx[0]].y + b[c.idx[1]].y) / 2));
+
+        faces.forEach(f => {
+          const [i, j] = f.idx;
+          ctx.beginPath();
+          ctx.moveTo(b[i].x, b[i].y);
+          ctx.lineTo(b[j].x, b[j].y);
+          ctx.lineTo(t[j].x, t[j].y);
+          ctx.lineTo(t[i].x, t[i].y);
+          ctx.closePath();
+          ctx.fillStyle = f.shade;
+          ctx.fill();
+          ctx.strokeStyle = '#D4AF37';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+
+        // Gold Kiswa band
+        const bandTop = [this.project(-s, -s, h * 0.76), this.project(s, -s, h * 0.76), this.project(s, s, h * 0.76), this.project(-s, s, h * 0.76)];
+        const bandBot = [this.project(-s, -s, h * 0.66), this.project(s, -s, h * 0.66), this.project(s, s, h * 0.66), this.project(-s, s, h * 0.66)];
+        ctx.beginPath();
+        ctx.moveTo(bandBot[0].x, bandBot[0].y);
+        ctx.lineTo(bandBot[1].x, bandBot[1].y);
+        ctx.lineTo(bandTop[1].x, bandTop[1].y);
+        ctx.lineTo(bandTop[0].x, bandTop[0].y);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(212, 175, 55, 0.85)';
+        ctx.fill();
+
+        ctx.beginPath();
+        t.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+        ctx.closePath();
+        ctx.fillStyle = '#0D0714';
+        ctx.fill();
+        ctx.strokeStyle = '#F3D372';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // تم إزالة المباني الصغيرة لإبقاء الخريطة نظيفة وواضحة
+
+        // Haram curved arcade segments & four minarets
+        const minarets = [[-165, -135], [165, -135], [-165, 135], [165, 135]];
+        minarets.forEach(([mx, my]) => {
+          const base = this.project(mx, my, 0);
+          const topM = this.project(mx, my, 36);
+          ctx.beginPath();
+          ctx.moveTo(base.x - 3.5 * this.camZoom, base.y);
+          ctx.lineTo(base.x + 3.5 * this.camZoom, base.y);
+          ctx.lineTo(topM.x + 2 * this.camZoom, topM.y);
+          ctx.lineTo(topM.x - 2 * this.camZoom, topM.y);
+          ctx.closePath();
+          ctx.fillStyle = '#FFF7E4';
+          ctx.fill();
+          ctx.strokeStyle = '#B58E22';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(topM.x, topM.y - 2.5 * this.camZoom, 3.5 * this.camZoom, 0, Math.PI * 2);
+          ctx.fillStyle = '#D4AF37';
+          ctx.fill();
+        });
+      }
+
+      roundRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+    }
+
+    
+    (function setupKhutaManifest() {
+      try {
+        const iconSvg = encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#23143D"/><rect x="6" y="6" width="52" height="52" rx="12" fill="none" stroke="#D4AF37" stroke-width="2"/><path d="M16 50C16 37 34 38 34 28C34 23 38 21 42 21" stroke="#F3D372" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="24" cy="16" r="3.5" fill="#C4B5FD"/></svg>');
+        const manifest = {
+          name: "خُطى | Khuta",
+          short_name: "خُطى",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#160B28",
+          theme_color: "#23143D",
+          icons: [{ src: "data:image/svg+xml," + iconSvg, sizes: "192x192 512x512", type: "image/svg+xml" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.getElementById("khutaManifestLink");
+        if (link) link.href = URL.createObjectURL(blob);
+      } catch (_) {}
+    })();
+
+    
+    (function setupUniversalDeviceSupport() {
+      try {
+        // Support opening directly on mobile, iPad, Android, or embedded views without frame/device blocks
+        if (window.location.hash && window.location.hash.includes('view=')) {
+          const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+          const v = params.get('view');
+          if (v && window.app && typeof window.app.switchView === 'function') {
+            setTimeout(() => window.app.switchView(v), 50);
+          }
+        }
+        // Improve touch & pointer responsiveness on iPad / Android / mobile browsers
+        document.documentElement.style.webkitTouchCallout = 'default';
+        document.documentElement.style.webkitUserSelect = 'auto';
+      } catch (_) {}
+    })();
+
+    var app = window.app || new KhutaApp();
+    window.app = app;
+  </script>
+</body>
+</html>
